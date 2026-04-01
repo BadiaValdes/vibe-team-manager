@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TeMan - Teams Management</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-primary": "#f3f8ff",
+                        "on-secondary-container": "#435368",
+                        "surface-container-high": "#e2e7ff",
+                        "on-tertiary": "#f6f9ff",
+                        "on-tertiary-fixed": "#2b4253",
+                        "surface-container-highest": "#d9e2ff",
+                        "surface-container": "#eaedff",
+                        "inverse-surface": "#060e20",
+                        "surface-container-low": "#f2f3ff",
+                        "secondary-dim": "#44546a",
+                        "tertiary-container": "#cee5fc",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-tint": "#006591",
+                        "primary-fixed": "#c9e6ff",
+                        "inverse-on-surface": "#959cb5",
+                        "on-primary-container": "#00577e",
+                        "surface-bright": "#faf8ff",
+                        "secondary-fixed-dim": "#c5d6f0",
+                        "primary-dim": "#00587f",
+                        "on-surface-variant": "#445d99",
+                        "on-error": "#fff7f6",
+                        "outline-variant": "#98b1f2",
+                        "secondary-container": "#d3e4fe",
+                        "error-container": "#fe8983",
+                        "on-secondary": "#f7f9ff",
+                        "tertiary-fixed": "#cee5fc",
+                        "primary-container": "#c9e6ff",
+                        "on-primary-fixed-variant": "#00628c",
+                        "tertiary-dim": "#3f5668",
+                        "on-secondary-fixed-variant": "#4d5d73",
+                        "on-primary-fixed": "#004463",
+                        "tertiary": "#4b6274",
+                        "inverse-primary": "#34b5fa",
+                        "primary-fixed-dim": "#aadaff",
+                        "background": "#faf8ff",
+                        "on-error-container": "#752121",
+                        "on-background": "#113069",
+                        "secondary-fixed": "#d3e4fe",
+                        "surface-variant": "#d9e2ff",
+                        "surface-dim": "#cdd9ff",
+                        "on-surface": "#113069",
+                        "on-tertiary-container": "#3e5466",
+                        "tertiary-fixed-dim": "#c0d7ed",
+                        "outline": "#6079b7",
+                        "surface": "#faf8ff",
+                        "on-tertiary-fixed-variant": "#485e70",
+                        "on-secondary-fixed": "#314055",
+                        "secondary": "#506076",
+                        "primary": "#006591",
+                        "error": "#9f403d",
+                        "error-dim": "#4e0309"
+                    },
+                    fontFamily: {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background selection:bg-primary-container selection:text-on-primary-container">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full flex flex-col z-40 h-screen w-64 bg-slate-50 dark:bg-slate-950 font-manrope antialiased tracking-tight">
+<div class="p-6 mb-4 flex items-center space-x-3">
+<div class="w-10 h-10 bg-primary flex items-center justify-center rounded-xl">
+<span class="material-symbols-outlined text-white" data-icon="hub">hub</span>
+</div>
+<div>
+<h1 class="text-xl font-extrabold text-sky-800 dark:text-sky-200 leading-none">TeMan</h1>
+<p class="text-xs text-on-surface-variant font-medium">Management</p>
+</div>
+</div>
+<nav class="flex-1 px-4 space-y-1">
+<a class="flex items-center space-x-3 px-3 py-2.5 rounded-xl text-slate-500 dark:text-slate-400 hover:text-sky-600 dark:hover:text-sky-300 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-medium">Home</span>
+</a>
+<a class="flex items-center space-x-3 px-3 py-2.5 rounded-xl text-slate-500 dark:text-slate-400 hover:text-sky-600 dark:hover:text-sky-300 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-medium">Members</span>
+</a>
+<a class="flex items-center space-x-3 px-3 py-2.5 rounded-xl text-sky-700 dark:text-sky-400 font-semibold border-r-4 border-sky-700 dark:border-sky-400 bg-sky-50/50 dark:bg-sky-900/20 translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="hub">hub</span>
+<span class="font-medium">Teams</span>
+</a>
+<a class="flex items-center space-x-3 px-3 py-2.5 rounded-xl text-slate-500 dark:text-slate-400 hover:text-sky-600 dark:hover:text-sky-300 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="category">category</span>
+<span class="font-medium">Nomenclators</span>
+</a>
+</nav>
+<div class="px-4 py-4">
+<button class="w-full flex items-center justify-center space-x-2 py-3 px-4 bg-gradient-to-r from-primary to-primary-dim text-white rounded-xl shadow-lg shadow-primary/20 hover:scale-[1.02] transition-transform font-bold">
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span>
+<span>New Project</span>
+</button>
+</div>
+<div class="px-4 py-6 border-t border-slate-100 dark:border-slate-800 space-y-1">
+<a class="flex items-center space-x-3 px-3 py-2.5 rounded-xl text-slate-500 dark:text-slate-400 hover:text-sky-600 dark:hover:text-sky-300 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-medium">Settings</span>
+</a>
+<a class="flex items-center space-x-3 px-3 py-2.5 rounded-xl text-slate-500 dark:text-slate-400 hover:text-sky-600 dark:hover:text-sky-300 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="font-medium">Logout</span>
+</a>
+</div>
+</aside>
+<!-- TopNavBar -->
+<header class="flex justify-between items-center h-16 px-8 sticky top-0 w-full z-30 ml-64 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl shadow-sm dark:shadow-none">
+<div class="flex items-center flex-1 max-w-xl">
+<div class="relative w-full group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant group-focus-within:text-primary transition-colors" data-icon="search">search</span>
+<input class="w-full pl-11 pr-4 py-2 bg-surface-container-low border-none rounded-xl focus:ring-2 focus:ring-primary/20 focus:bg-white transition-all text-sm placeholder:text-slate-400" placeholder="Search teams, leaders, projects..." type="text"/>
+</div>
+</div>
+<div class="flex items-center space-x-6 ml-auto">
+<nav class="hidden md:flex items-center space-x-8 text-sm font-medium Inter">
+<a class="text-slate-600 dark:text-slate-400 hover:text-sky-600 dark:hover:text-sky-300 transition-transform active:scale-95" href="#">Dashboard</a>
+<a class="text-sky-700 dark:text-sky-400 border-b-2 border-sky-700 pb-1" href="#">Analytics</a>
+</nav>
+<div class="h-6 w-px bg-slate-200 dark:bg-slate-700"></div>
+<div class="flex items-center space-x-4">
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors" data-icon="notifications">notifications</button>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors" data-icon="help_outline">help_outline</button>
+<button class="flex items-center space-x-2 px-4 py-2 bg-surface-container-highest text-on-surface rounded-lg text-xs font-semibold hover:bg-surface-container-high transition-colors">
+                    Invite Member
+                </button>
+<div class="relative group cursor-pointer">
+<img class="w-8 h-8 rounded-full ring-2 ring-primary-container" data-alt="User profile photo avatar circular" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBbU2tfGZMJPPljHCYOE8aXjN07qjQSv7GrfJMvBTQLK5l9C9iqIz2WAM2RRtkvNuhkNZo74uUaH7A9jiuGOUaw3W7xr0zWEgVCVFccnxgbZ7uwMeEMwlfcHGhW_4NJmKu9iuR22C7Qsbkupx_cqoNt7Tt_zNh0wAQiEqXCJGq1ExIDuq7nmiVfK9U3QyJrld4ttmhRj341HCcFzjbAYMKH-ld5D3E5Qr1IhCkRdDiRGKWpF1Pma91v1Hdg_EhcBFMXindLDVfx0aM"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-64 p-8 min-h-[calc(100vh-64px)] bg-background">
+<!-- Header Section -->
+<div class="flex justify-between items-end mb-12">
+<div>
+<h2 class="text-4xl font-extrabold font-headline tracking-tight text-on-surface mb-2">Team Ecosystem</h2>
+<p class="text-on-surface-variant font-body">Manage cross-functional units and strategic squads.</p>
+</div>
+<button class="bg-gradient-to-r from-primary to-primary-dim text-white px-6 py-3 rounded-xl font-bold flex items-center space-x-2 shadow-lg shadow-primary/20 hover:scale-105 transition-transform">
+<span class="material-symbols-outlined" data-icon="add_circle">add_circle</span>
+<span>Create Team</span>
+</button>
+</div>
+<!-- Stats Overview (Atmospheric Cards) -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+<div class="bg-surface-container-lowest p-6 rounded-2xl shadow-sm border border-outline-variant/10">
+<p class="text-xs font-bold uppercase tracking-widest text-on-surface-variant mb-4">Active Teams</p>
+<div class="flex items-baseline space-x-2">
+<span class="text-4xl font-extrabold font-headline">12</span>
+<span class="text-sm font-semibold text-primary">+2 this month</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-2xl shadow-sm border border-outline-variant/10">
+<p class="text-xs font-bold uppercase tracking-widest text-on-surface-variant mb-4">Total Velocity</p>
+<div class="flex items-baseline space-x-2">
+<span class="text-4xl font-extrabold font-headline">88%</span>
+<span class="text-sm font-semibold text-secondary-dim">Optimal</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-2xl shadow-sm border border-outline-variant/10">
+<p class="text-xs font-bold uppercase tracking-widest text-on-surface-variant mb-4">Resource Load</p>
+<div class="flex items-baseline space-x-2">
+<span class="text-4xl font-extrabold font-headline">4.2</span>
+<span class="text-sm font-semibold text-on-surface-variant">avg/member</span>
+</div>
+</div>
+</div>
+<!-- Main Data Table Container -->
+<div class="bg-surface-container-lowest rounded-3xl overflow-hidden shadow-sm border border-outline-variant/5">
+<div class="p-6 border-b border-surface-container-low flex items-center justify-between">
+<div class="flex items-center space-x-4">
+<button class="bg-surface-container-high text-on-secondary-container px-4 py-2 rounded-lg text-sm font-semibold flex items-center space-x-2">
+<span class="material-symbols-outlined text-sm" data-icon="filter_list">filter_list</span>
+<span>Filter</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary px-4 py-2 rounded-lg text-sm font-medium transition-colors">
+                        Recent Activity
+                    </button>
+</div>
+<div class="text-xs font-medium text-on-surface-variant">
+                    Displaying 1-12 of 48 teams
+                </div>
+</div>
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low/30">
+<th class="px-8 py-4 text-[10px] uppercase tracking-[0.15em] font-bold text-on-surface-variant">Name</th>
+<th class="px-8 py-4 text-[10px] uppercase tracking-[0.15em] font-bold text-on-surface-variant">Identity</th>
+<th class="px-8 py-4 text-[10px] uppercase tracking-[0.15em] font-bold text-on-surface-variant text-center">Creation Date</th>
+<th class="px-8 py-4 text-[10px] uppercase tracking-[0.15em] font-bold text-on-surface-variant">Leader</th>
+<th class="px-8 py-4 text-[10px] uppercase tracking-[0.15em] font-bold text-on-surface-variant text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container-low/50">
+<!-- Row 1 -->
+<tr class="group hover:bg-surface-container-low/50 transition-colors">
+<td class="px-8 py-5">
+<div class="flex items-center space-x-4">
+<div class="w-12 h-12 rounded-xl bg-primary-container/30 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" data-icon="rocket_launch">rocket_launch</span>
+</div>
+<div>
+<div class="font-bold text-on-surface">Alpha Squad</div>
+<div class="text-xs text-on-surface-variant">Product Development</div>
+</div>
+</div>
+</td>
+<td class="px-8 py-5">
+<div class="flex -space-x-2 overflow-hidden">
+<img class="inline-block h-8 w-8 rounded-full ring-2 ring-surface-container-lowest" data-alt="Female team member profile" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC5KQoooW7a8p3D0jVxQYzdAZaDUEmcg26H9CSZ9bXpedHxMfzzwe76zhuZZMD8b4OdCo3tCjCuIsXBTIYwVLMPyDAeYq5j9VYYJpVnIlpvD8H3b88tK-4eOeyD7DtCImgGn-AybvpVpwHM721R56DyHb3qU5pfM1W7rMn7-84l8o6y3FAWAfdzEsksq33AiaQtrSjUGkqWyn9MRT5cnjJS9mf0kRtCz4-NBYKBTCwpJ51voAxQyGidpiq9yhejezqRqVbkjm8ZLK0"/>
+<img class="inline-block h-8 w-8 rounded-full ring-2 ring-surface-container-lowest" data-alt="Male team member profile" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB94SP26cx8Pl3z_IoHa5KvBovD056SAYMdkT_iClHktDovf5K1dVgW4G0o5u7_eBoEgmHF0BCSVubeKMK4kWUywlL2KO01MGNUyXdOExBgE7q2JaO8a1zcDVdEpaBCO3ezoTd1Zlr-RkaFvfYbkqGXJwz73xoCrlZowmGkwO4UJ1IS5CmR3aiOjjbQI4OLl0HZ2cztCxDVUz6lQisTML3axXwn7yzn7n6Ru0M-k9xLVmn_3XKfx0vt1wl51cSUlzh7i3R3sUcxHnA"/>
+<img class="inline-block h-8 w-8 rounded-full ring-2 ring-surface-container-lowest" data-alt="Professional user avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA0__5b10X_N2M_efqXnI1fW1bmiRDTmaLR-qINYkwuv96l9jnE9wzVCs_pXjbUgjRHOWiGK-Y0bP4KpGVfY60I4ibXMQvZTKblGCuZK0cVbtot1SE0JvEnsSwSMLALNT7oaRHJAD35mCd-gzhF4MOdIrgX8wuGZILkCgz0xMP8Zt8-etFhb9hJbYCOOP310pM0_R0P_pbSMoFpJG6bK1gg_VjwYXKux2iYtFwNbdFcLwZ_UZccLZGJ29Q0uQO9hQQjVbA3fwaAVZE"/>
+<div class="flex items-center justify-center h-8 w-8 rounded-full ring-2 ring-surface-container-lowest bg-surface-container-highest text-[10px] font-bold text-on-surface-variant">+5</div>
+</div>
+</td>
+<td class="px-8 py-5 text-center">
+<span class="text-sm font-medium text-on-surface">Oct 12, 2023</span>
+</td>
+<td class="px-8 py-5">
+<div class="flex items-center space-x-3">
+<img class="w-8 h-8 rounded-full" data-alt="Team leader professional headshot" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCW-Iu3yZ-wEFj1yIy71eecvrVpJ4hzGoDctnBtobOs-kQoUOq7OmZQvt7TvQn0ZC4BZf4BNbQlI2bECEm33lLETtY_zd7iRr_LP1J9VWKxqDmy1UBN2TiFwBDCDZdyfsOEUhvfSBAiTHfoB34a20hm4M8hy9gXcP92dSzvsi4cNq-Bzg82jJ-b-0NhEPUlmrUb_vpGzeHGkv9j3W3PhUR6SYrWQAwbxaphhl4-tXThFdD3mXJpTT9vUFDLhPvVYqBT_Zl011Ne3u4"/>
+<span class="text-sm font-semibold text-on-surface">Marcus Thorne</span>
+</div>
+</td>
+<td class="px-8 py-5 text-right">
+<div class="flex items-center justify-end space-x-2">
+<button class="p-2 text-on-surface-variant hover:text-primary hover:bg-primary/5 rounded-lg transition-all" title="View">
+<span class="material-symbols-outlined text-lg" data-icon="visibility">visibility</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:text-primary hover:bg-primary/5 rounded-lg transition-all" title="Edit">
+<span class="material-symbols-outlined text-lg" data-icon="edit_note">edit_note</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:text-error hover:bg-error/5 rounded-lg transition-all" title="Delete">
+<span class="material-symbols-outlined text-lg" data-icon="delete">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="group hover:bg-surface-container-low/50 transition-colors">
+<td class="px-8 py-5">
+<div class="flex items-center space-x-4">
+<div class="w-12 h-12 rounded-xl bg-tertiary-container/30 flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary" data-icon="palette">palette</span>
+</div>
+<div>
+<div class="font-bold text-on-surface">Design Guild</div>
+<div class="text-xs text-on-surface-variant">Creative &amp; UX</div>
+</div>
+</div>
+</td>
+<td class="px-8 py-5">
+<div class="flex -space-x-2 overflow-hidden">
+<img class="inline-block h-8 w-8 rounded-full ring-2 ring-surface-container-lowest" data-alt="Creative professional avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDdvnsNMyC6cmug-qyikuo2jkIKK13vR3DsW3e51_umuVauI0pN46Uz9CNN_sl_QpkYOOcJBxMfZxsHDeEPybTTcjGpjZ2IVvwul5Km8m11MtNKa3HH5cUTciu-2vLpmP49kKBL-WtCDUJIErsqmaX_1sicfxplB4OplmWbxCXTsRpjCEOF75BMRn-HT1LtHgQdLLD4L22XWnQsCiOFzVoW7ugRRA_IVRYv7MNmtffyjv6Stc-IohpCeHBP0EfTW1FLc0JPFqcq8ZA"/>
+<img class="inline-block h-8 w-8 rounded-full ring-2 ring-surface-container-lowest" data-alt="Design lead avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAPjlu3guqfUwv16jkqTHthnahX-jKUE-TbCKEXlCsY-V-UAAZfvbgj1Ani7mF727yHGzN7fHWCqcDnJ-QwobKDaLhHoKfga34W0jO9m2VUekLK6nA8VM9wOfcH9jprjRydSd1zB9yBIRquJSNWxEWUBVgQaKc1r135Tv1WoPRE5Wv-SHRhur0VRwomXa1EAzQvmXq5TuFQq6BBsLJ-xNYmTDxfbe610rJ1qRHsrU7baJ5YcVDs7FmKEHluqcCR8kqoNvl5WotyDYQ"/>
+<div class="flex items-center justify-center h-8 w-8 rounded-full ring-2 ring-surface-container-lowest bg-surface-container-highest text-[10px] font-bold text-on-surface-variant">+2</div>
+</div>
+</td>
+<td class="px-8 py-5 text-center">
+<span class="text-sm font-medium text-on-surface">Jan 05, 2024</span>
+</td>
+<td class="px-8 py-5">
+<div class="flex items-center space-x-3">
+<img class="w-8 h-8 rounded-full" data-alt="Female team leader avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAM6JFPLEdwcoMuRUCAi-hSw1sQQpj-vmF-6gwcWNIHy2F_-tL7xVn8OIHRn0jb-xOvIZeXiKY7IS-Mel_XkQ9qwE5ONVSt6lSj-LOWJ80jw1P3iNj-gv1IB3Z_thIBWEwVKUunRzeQiaHF5Vva3wuRIKP87Fw0lI9-hBhgs38vpQ8c8sX8WKc0DAWNkNdeH19m1TGzEZnjlmA0yB6p2R0h-o8LM0IKW7y9cdAi3NsbnrVKY_UmQcrZysIdD4ZCq00ALfycc7a4YMQ"/>
+<span class="text-sm font-semibold text-on-surface">Elena Rodriguez</span>
+</div>
+</td>
+<td class="px-8 py-5 text-right">
+<div class="flex items-center justify-end space-x-2">
+<button class="p-2 text-on-surface-variant hover:text-primary hover:bg-primary/5 rounded-lg transition-all" title="View">
+<span class="material-symbols-outlined text-lg" data-icon="visibility">visibility</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:text-primary hover:bg-primary/5 rounded-lg transition-all" title="Edit">
+<span class="material-symbols-outlined text-lg" data-icon="edit_note">edit_note</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:text-error hover:bg-error/5 rounded-lg transition-all" title="Delete">
+<span class="material-symbols-outlined text-lg" data-icon="delete">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="group hover:bg-surface-container-low/50 transition-colors">
+<td class="px-8 py-5">
+<div class="flex items-center space-x-4">
+<div class="w-12 h-12 rounded-xl bg-secondary-container/30 flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary" data-icon="shield">shield</span>
+</div>
+<div>
+<div class="font-bold text-on-surface">Security Core</div>
+<div class="text-xs text-on-surface-variant">Infrastructure</div>
+</div>
+</div>
+</td>
+<td class="px-8 py-5">
+<div class="flex -space-x-2 overflow-hidden">
+<img class="inline-block h-8 w-8 rounded-full ring-2 ring-surface-container-lowest" data-alt="Security analyst portrait" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCWM2pPj4Ztg_Co8_gCcfW9KxIjzp7FHtAuJ7svvDRUHFy6kbaw-XMPoMAnYKzyTKMZm7EsIJ-UzEcQ8i0Ul0r5YcHnsaUZgTfauprDauS-TyepdLWgL4QAiBjMSAW9zVwn-Z7RBSWw6TjxeGy_IC3lvOArqBuW5zGcQigHVf6jkFa6OOYg9NrCOnKC5aEz7deYE4DeOQ_UQTcN2bSWFY28rn9hj6CWUFJ8qjGYMKsw1Np97609sl3ymY8h5GHeGxRavA22KPIIO18"/>
+<img class="inline-block h-8 w-8 rounded-full ring-2 ring-surface-container-lowest" data-alt="Backend engineer profile" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDqCDsyvAGxKgUZ9PdC5EKn6KLEiE0X3PvkhVTIfdotsumCiO0-bIFT2_Z3K8XrdD8sUmrqSIWrw32T3ty9xjkKd7NOtr-7sgI0u0b-v_l93tsaa7HNNHJJhRq1tL3ejCJDJ2ngS4NFqvzkJ5TTmenIVNMlhNw2WkwanjnZcJyb_BAHGqfQz6UJdMK8hCUP2R2psynS6AO3fbFlMlE21XLWCuThbGINJLJgA82-YjAraw6QBV-TYGKAr7CHOclw5cUav8SLq0bhXnI"/>
+<img class="inline-block h-8 w-8 rounded-full ring-2 ring-surface-container-lowest" data-alt="IT security specialist" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB_770D4OxaR-H-pulZdll8dOOoEIMZ7KRYbETKbH1QzrtUE2EEtmnVU6cfjI4hy6AXSuTHg-FwsaG0HesaUutItsVHOMcAr8gCMIhFV1GtR2LYfPTNWatFXZm1BBnBV1Ew-fXLpdmIatehDY-b2mqjmZZxpBQVUfNSmQX5KmFLGZvByQP7ljFIQoKwhe9vPFsaPHMRmOPubJ_WZiUhTZeu2Oq-WeEOGAB_YK6DA998VbZmB0UNhfmeuqD1Ifd9zTt9z0CSQKv4j5U"/>
+<div class="flex items-center justify-center h-8 w-8 rounded-full ring-2 ring-surface-container-lowest bg-surface-container-highest text-[10px] font-bold text-on-surface-variant">+8</div>
+</div>
+</td>
+<td class="px-8 py-5 text-center">
+<span class="text-sm font-medium text-on-surface">Mar 18, 2024</span>
+</td>
+<td class="px-8 py-5">
+<div class="flex items-center space-x-3">
+<img class="w-8 h-8 rounded-full" data-alt="Infrastructure lead avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDyroLnKs_auFKcihNX6xejYQkwQkHozmBo2Jll1Sd4ij_5ZLOuv0AnhxiLQY5WBXtKsJJKKeQd8WPLh2TCJLJdgmXNkt0pGFZbxSsuQcFXXud_NuuZD5IZaGnl6EMgIfB5BXxjtpj3IxTxaV4TF7hTT8hg_rfJjatprrGkdhWTfx8SUWtGm7nuDhayDwLYNDnAK79nKk9uNp31A9twxyATxz5ysMWqA8jqvtmksbpYV_ht7O2NbgtC9DOLaTKGrcAEpeLG4-s-ylc"/>
+<span class="text-sm font-semibold text-on-surface">David Chen</span>
+</div>
+</td>
+<td class="px-8 py-5 text-right">
+<div class="flex items-center justify-end space-x-2">
+<button class="p-2 text-on-surface-variant hover:text-primary hover:bg-primary/5 rounded-lg transition-all" title="View">
+<span class="material-symbols-outlined text-lg" data-icon="visibility">visibility</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:text-primary hover:bg-primary/5 rounded-lg transition-all" title="Edit">
+<span class="material-symbols-outlined text-lg" data-icon="edit_note">edit_note</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:text-error hover:bg-error/5 rounded-lg transition-all" title="Delete">
+<span class="material-symbols-outlined text-lg" data-icon="delete">delete</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="p-6 border-t border-surface-container-low flex items-center justify-between">
+<div class="flex space-x-2">
+<button class="px-3 py-1.5 rounded-lg border border-outline-variant/30 text-xs font-semibold hover:bg-surface-container-low transition-colors disabled:opacity-50" disabled="">Previous</button>
+<button class="px-3 py-1.5 rounded-lg bg-primary text-white text-xs font-semibold">1</button>
+<button class="px-3 py-1.5 rounded-lg border border-outline-variant/30 text-xs font-semibold hover:bg-surface-container-low transition-colors">2</button>
+<button class="px-3 py-1.5 rounded-lg border border-outline-variant/30 text-xs font-semibold hover:bg-surface-container-low transition-colors">3</button>
+<button class="px-3 py-1.5 rounded-lg border border-outline-variant/30 text-xs font-semibold hover:bg-surface-container-low transition-colors">Next</button>
+</div>
+<div class="flex items-center space-x-2">
+<span class="text-xs text-on-surface-variant font-medium">Rows per page:</span>
+<select class="bg-surface-container-low border-none rounded-lg text-xs font-semibold focus:ring-1 focus:ring-primary py-1 px-2">
+<option>10</option>
+<option>25</option>
+<option>50</option>
+</select>
+</div>
+</div>
+</div>
+</main>
+</body></html>

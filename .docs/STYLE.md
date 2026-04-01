@@ -17,7 +17,7 @@ This document describes the active `shadcn` style configuration found in the pro
 
 ## Tailwind And CSS Entry Points
 
-- Tailwind CSS entry file: `app/globals.css`
+- Tailwind CSS entry file: `src/app/globals.css`
 - Tailwind config file: not defined in `components.json`
 - Imported style sources:
   - `tailwindcss`
@@ -26,8 +26,8 @@ This document describes the active `shadcn` style configuration found in the pro
 
 ## Aliases
 
-- Components: `@/components`
-- UI: `@/components/ui`
+- Components: `@/components` -> `src/components`
+- UI: `@/components/ui` -> `src/components/ui`
 - Utils: `@/lib/utils`
 - Lib: `@/lib`
 - Hooks: `@/hooks`

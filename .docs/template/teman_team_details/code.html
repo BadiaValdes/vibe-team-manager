@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Team Details - TeMan</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-tertiary-container": "#3e5466",
+              "inverse-surface": "#060e20",
+              "error-dim": "#4e0309",
+              "tertiary": "#4b6274",
+              "surface-bright": "#faf8ff",
+              "surface-container": "#eaedff",
+              "on-primary": "#f3f8ff",
+              "on-error-container": "#752121",
+              "on-secondary-fixed": "#314055",
+              "secondary-container": "#d3e4fe",
+              "inverse-primary": "#34b5fa",
+              "secondary-fixed-dim": "#c5d6f0",
+              "tertiary-fixed-dim": "#c0d7ed",
+              "on-error": "#fff7f6",
+              "surface-container-low": "#f2f3ff",
+              "primary-container": "#c9e6ff",
+              "primary": "#006591",
+              "surface-container-lowest": "#ffffff",
+              "outline": "#6079b7",
+              "error": "#9f403d",
+              "on-surface-variant": "#445d99",
+              "on-primary-container": "#00577e",
+              "surface-dim": "#cdd9ff",
+              "primary-dim": "#00587f",
+              "on-secondary-fixed-variant": "#4d5d73",
+              "on-background": "#113069",
+              "surface-container-high": "#e2e7ff",
+              "inverse-on-surface": "#959cb5",
+              "surface-variant": "#d9e2ff",
+              "background": "#faf8ff",
+              "surface": "#faf8ff",
+              "on-surface": "#113069",
+              "surface-container-highest": "#d9e2ff",
+              "on-tertiary": "#f6f9ff",
+              "tertiary-dim": "#3f5668",
+              "primary-fixed-dim": "#aadaff",
+              "on-tertiary-fixed": "#2b4253",
+              "tertiary-container": "#cee5fc",
+              "secondary-fixed": "#d3e4fe",
+              "primary-fixed": "#c9e6ff",
+              "on-tertiary-fixed-variant": "#485e70",
+              "secondary-dim": "#44546a",
+              "on-primary-fixed-variant": "#00628c",
+              "secondary": "#506076",
+              "on-primary-fixed": "#004463",
+              "outline-variant": "#98b1f2",
+              "on-secondary-container": "#435368",
+              "on-secondary": "#f7f9ff",
+              "surface-tint": "#006591",
+              "error-container": "#fe8983",
+              "tertiary-fixed": "#cee5fc"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+            line-height: 1;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, .font-headline { font-family: 'Manrope', sans-serif; }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen flex">
+<!-- SideNavBar (Shared Component) -->
+<aside class="h-screen sticky left-0 top-0 w-64 bg-surface-container-low flex flex-col py-6 gap-2 transition-transform duration-300 ease-in-out hidden md:flex">
+<div class="px-6 mb-8">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-primary rounded-xl flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">hub</span>
+</div>
+<div>
+<h2 class="text-lg font-black text-primary leading-tight">TeMan</h2>
+<p class="text-xs font-medium text-on-surface-variant opacity-70">Management Hub</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 px-4 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-surface-bright hover:text-primary transition-all rounded-r-full font-manrope text-sm font-medium" href="#">
+<span class="material-symbols-outlined">home</span> Home
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-surface-bright hover:text-primary transition-all rounded-r-full font-manrope text-sm font-medium" href="#">
+<span class="material-symbols-outlined">group</span> Members
+            </a>
+<!-- Active Tab: Teams -->
+<a class="flex items-center gap-3 px-4 py-3 bg-surface-container-lowest text-primary rounded-r-full shadow-sm font-manrope text-sm font-medium" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">hub</span> Teams
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-surface-bright hover:text-primary transition-all rounded-r-full font-manrope text-sm font-medium" href="#">
+<span class="material-symbols-outlined">category</span> Nomenclators
+            </a>
+</nav>
+<div class="mt-auto px-4 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-surface-bright transition-all rounded-r-full font-manrope text-sm font-medium" href="#">
+<span class="material-symbols-outlined">help</span> Support
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-surface-bright transition-all rounded-r-full font-manrope text-sm font-medium" href="#">
+<span class="material-symbols-outlined">settings</span> Settings
+            </a>
+</div>
+</aside>
+<main class="flex-1 flex flex-col min-w-0 overflow-hidden">
+<!-- TopAppBar (Shared Component) -->
+<header class="w-full top-0 sticky z-50 bg-surface-bright flex justify-between items-center px-8 py-3 font-manrope text-sm tracking-tight">
+<div class="flex items-center gap-4">
+<button class="md:hidden text-primary">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<div class="hidden md:flex items-center gap-6">
+<a class="text-slate-500 hover:bg-surface-container-low transition-colors px-2 py-1 rounded" href="#">Home</a>
+<a class="text-slate-500 hover:bg-surface-container-low transition-colors px-2 py-1 rounded" href="#">Teams</a>
+<a class="text-primary font-bold border-b-2 border-primary px-2 py-1" href="#">Team Details</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden sm:block">
+<input class="bg-surface-container-low border-none rounded-full px-4 py-2 text-xs w-64 focus:ring-2 focus:ring-primary-container" placeholder="Search team..." type="text"/>
+<span class="material-symbols-outlined absolute right-3 top-2 text-slate-400 text-sm">search</span>
+</div>
+<button class="p-2 text-slate-500 hover:bg-surface-container-low rounded-full transition-colors active:scale-95 duration-150">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-surface-container-low rounded-full transition-colors active:scale-95 duration-150">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-primary-container overflow-hidden">
+<img alt="User profile menu" class="w-full h-full object-cover" data-alt="Close up portrait of a smiling user" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCL9Fo42xbo5o04rrsb9YPMGcl_a7Nedy5rD7Sqlp1iFRJS7f3GclniAOP5BmX4JwsWAHy8p-EO6us4jq6fDRfnK5geGsmyiXEiMiV5hfloLW3hai5ARdTmpbCvrbtMXfU3q5K9Opfvjv-8ETyf8vE9iUtCjDFhHM6lFlBoXU4guskhoO9P-ROZU-ntw0k-I9RqTU7aDtnXXayA6MLDF6jy7Ogrghoffx_jU9iYbbzj1u6P76y-MkvEf0D9mqrYxbXrYJXxcuGZNx0"/>
+</div>
+</div>
+</header>
+<!-- Content Canvas -->
+<div class="p-8 space-y-8 overflow-y-auto">
+<!-- Breadcrumb -->
+<nav class="flex items-center gap-2 text-xs font-medium text-on-surface-variant">
+<a class="hover:text-primary" href="#">Home</a>
+<span class="material-symbols-outlined text-[10px]">chevron_right</span>
+<a class="hover:text-primary" href="#">Teams</a>
+<span class="material-symbols-outlined text-[10px]">chevron_right</span>
+<span class="text-primary">Team Details</span>
+</nav>
+<!-- Team Header & Hero -->
+<section class="relative rounded-2xl overflow-hidden h-64 shadow-sm">
+<div class="absolute inset-0 bg-gradient-to-r from-primary to-primary-dim opacity-90 z-10"></div>
+<img alt="Team workspace" class="absolute inset-0 w-full h-full object-cover" data-alt="Team collaborating around a wooden table in bright office" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBPWVusRrcv0hq9nnWHwi63qvX_-eKcKUKJOsWkGf86QcaSy87YrBcrHKOWAsI3Y251U9XaoYxT4yFGLsSx1bvX8bPgQHf2L1McWH0WJPm9HAp9R7fq6gFzrcpHmyuewNOhClgv7cMGMHQjuWu5G0fxXlH96qCWlPITxwVhcINbZ4rjjWSEAUwOb9VFzrUnlsJlos-F6SKYLFNUovougcSjeX9StW65UlLpIzcg9v3HDGe6kSMRpMN1pEsCG8ix6iwdMHbf9D7904g"/>
+<div class="absolute inset-0 z-20 p-8 flex flex-col justify-end text-on-primary">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+<div class="flex items-center gap-6">
+<div class="w-24 h-24 rounded-2xl bg-surface-container-lowest p-1 shadow-xl">
+<div class="w-full h-full rounded-xl overflow-hidden bg-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-4xl text-primary" style="font-variation-settings: 'FILL' 1;">groups</span>
+</div>
+</div>
+<div>
+<h1 class="text-4xl font-extrabold tracking-tight mb-1">Alpha Squad</h1>
+<p class="text-primary-container font-medium text-sm flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">calendar_today</span>
+                                    Created on October 12, 2023
+                                </p>
+</div>
+</div>
+<div class="flex gap-3">
+<button class="bg-surface-container-lowest text-primary px-5 py-2.5 rounded-xl font-bold text-sm flex items-center gap-2 hover:bg-on-primary transition-colors shadow-lg active:scale-95 duration-150">
+<span class="material-symbols-outlined text-sm">edit</span>
+                                Edit Team
+                            </button>
+<button class="bg-primary-container text-on-primary-container px-5 py-2.5 rounded-xl font-bold text-sm flex items-center gap-2 hover:bg-white transition-colors shadow-lg active:scale-95 duration-150">
+<span class="material-symbols-outlined text-sm">person_add</span>
+                                Manage Members
+                            </button>
+</div>
+</div>
+</div>
+</section>
+<!-- Bento Grid Metrics & Leader -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+<!-- Metrics Column -->
+<div class="lg:col-span-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Stat 1 -->
+<div class="bg-surface-container-lowest p-6 rounded-2xl shadow-sm border-none flex flex-col justify-between">
+<div class="flex justify-between items-start mb-4">
+<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-xl">group</span>
+</div>
+<span class="text-xs font-bold text-emerald-600 bg-emerald-50 px-2 py-1 rounded-full">+12%</span>
+</div>
+<div>
+<p class="text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-1">Total Members</p>
+<h3 class="text-3xl font-extrabold text-on-surface">24</h3>
+</div>
+</div>
+<!-- Stat 2 -->
+<div class="bg-surface-container-lowest p-6 rounded-2xl shadow-sm border-none flex flex-col justify-between">
+<div class="flex justify-between items-start mb-4">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-xl">speed</span>
+</div>
+<span class="text-xs font-bold text-primary bg-primary-container px-2 py-1 rounded-full">Steady</span>
+</div>
+<div>
+<p class="text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-1">Project Velocity</p>
+<h3 class="text-3xl font-extrabold text-on-surface">8.4<span class="text-sm font-medium ml-1">pts/day</span></h3>
+</div>
+</div>
+<!-- Stat 3 -->
+<div class="bg-surface-container-lowest p-6 rounded-2xl shadow-sm border-none flex flex-col justify-between">
+<div class="flex justify-between items-start mb-4">
+<div class="w-10 h-10 rounded-full bg-tertiary-container flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-xl">assignment_turned_in</span>
+</div>
+<span class="text-xs font-bold text-error-container bg-error-dim/10 px-2 py-1 rounded-full">-3</span>
+</div>
+<div>
+<p class="text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-1">Active Tasks</p>
+<h3 class="text-3xl font-extrabold text-on-surface">116</h3>
+</div>
+</div>
+</div>
+<!-- Team Leader Card -->
+<div class="lg:col-span-4">
+<div class="bg-surface-container-low p-6 rounded-2xl h-full border-none relative overflow-hidden group">
+<div class="absolute -right-4 -top-4 w-24 h-24 bg-primary opacity-5 rounded-full group-hover:scale-150 transition-transform duration-500"></div>
+<h4 class="text-xs font-bold text-primary uppercase tracking-widest mb-6">Team Leader</h4>
+<div class="flex items-center gap-4">
+<div class="relative">
+<div class="w-20 h-20 rounded-full p-1 bg-white shadow-md">
+<img alt="Marcus Thorne" class="w-full h-full rounded-full object-cover" data-alt="Portrait of Marcus Thorne, a professional man" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAl-4q4s7kHuuRpB1WXd1Zwy9_uFwImT020yUsT81CV8aZCDTF8snqCgx1RMhyWexQaxIo9W9yRbeCg0HbUjE7aCoG4t0N3dsED9WB5D5EUQNXSdbs7FUWFM6m6-Tu2Gbk5CAjJUclv4EOZLpMHyPl6rkSc9URhyNatM4tbQfmKKzql7rABu999ca1WwGig4ShUrH0WViu6DSI0UrLg9nzupr3DofHpDJuVy1xrcPonKAJ4fgn4mU3F2SjIZ8e_GrNptF_BuSwO2GU"/>
+</div>
+<div class="absolute bottom-0 right-0 w-6 h-6 bg-emerald-500 border-2 border-white rounded-full"></div>
+</div>
+<div>
+<h3 class="text-xl font-bold text-on-surface leading-tight">Marcus Thorne</h3>
+<p class="text-sm font-medium text-on-surface-variant mb-3">Senior Product Lead</p>
+<div class="flex gap-2">
+<button class="w-8 h-8 rounded-lg bg-white flex items-center justify-center text-primary shadow-sm hover:bg-primary hover:text-white transition-colors">
+<span class="material-symbols-outlined text-sm">mail</span>
+</button>
+<button class="w-8 h-8 rounded-lg bg-white flex items-center justify-center text-primary shadow-sm hover:bg-primary hover:text-white transition-colors">
+<span class="material-symbols-outlined text-sm">call</span>
+</button>
+</div>
+</div>
+</div>
+<div class="mt-6 pt-6 border-t border-outline-variant/10">
+<div class="flex justify-between items-center text-xs font-bold">
+<span class="text-on-surface-variant">Performance</span>
+<span class="text-primary">98%</span>
+</div>
+<div class="w-full h-1.5 bg-white rounded-full mt-2 overflow-hidden">
+<div class="h-full bg-primary rounded-full w-[98%]"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Members List Table -->
+<section class="bg-surface-container-lowest rounded-2xl shadow-sm overflow-hidden">
+<div class="p-6 border-b border-outline-variant/10 flex justify-between items-center">
+<h2 class="text-lg font-bold text-on-surface">Team Members</h2>
+<div class="flex gap-3">
+<button class="text-xs font-bold text-on-surface-variant flex items-center gap-1 hover:text-primary">
+<span class="material-symbols-outlined text-sm">filter_list</span> Filter
+                        </button>
+<button class="text-xs font-bold text-on-surface-variant flex items-center gap-1 hover:text-primary">
+<span class="material-symbols-outlined text-sm">download</span> Export
+                        </button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low/50">
+<th class="px-6 py-4 text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">Name</th>
+<th class="px-6 py-4 text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">Email Address</th>
+<th class="px-6 py-4 text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">Role</th>
+<th class="px-6 py-4 text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">Expertise</th>
+<th class="px-6 py-4 text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">Status</th>
+<th class="px-6 py-4 text-[10px] font-bold text-on-surface-variant uppercase tracking-widest text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/5">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full overflow-hidden bg-primary-container">
+<img alt="Sarah Chen" class="w-full h-full object-cover" data-alt="Portrait of Sarah Chen" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA91hwbLsG4m-VPVbUVj-iitvoJiDi_rw5sU1iR57-rxktih-HESLTeumjj41Zpf6NR6GyJau7qWxgXewS6c6Oo2Vh7giutMRHwSSrOO94q62zVbofHwc9WMuNFM8Azifmp4NuNdTjv-qSxpfvKafRjdGono6AJobMh75xSrRKL9KkeTY3Ekz8nmMyPmBW_MuP6LgZBqaRNnDP6ZXLVLYeJvdCRejpbE07G0duyqCmBpNrOaSnHoZa_72BWf_rrOPbta6EbZbcO3Wk"/>
+</div>
+<div class="font-bold text-sm text-on-surface">Sarah Chen</div>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-on-surface-variant">sarah.c@teman.io</td>
+<td class="px-6 py-4">
+<span class="text-xs font-medium px-2 py-1 bg-secondary-container text-on-secondary-container rounded-md">Lead Designer</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex gap-1">
+<span class="text-[10px] font-bold bg-surface-container px-2 py-0.5 rounded text-primary">UI/UX</span>
+<span class="text-[10px] font-bold bg-surface-container px-2 py-0.5 rounded text-primary">Branding</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-1.5 text-xs font-medium text-emerald-600">
+<span class="w-2 h-2 rounded-full bg-emerald-500"></span> Online
+                                    </div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-1 text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-lg">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full overflow-hidden bg-primary-container">
+<img alt="Alex Rivera" class="w-full h-full object-cover" data-alt="Portrait of Alex Rivera" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAeU2UK9tTg-m6OztbR4k7PtcJP015j80Ynyjq_npu12AnNJIFE7yIYNyJnUHqCPBLmNC__uqflupaD_A7sEUkzpvA95LiL86dLtYQquql0BuRpTExbTe65nmm2RrV5hVuS3jfNLfDRpGBMVqtsqEjUFKk34e5eCmyEuH46F38UIoJ_1glJEqNulZqiyrwV22fqGDiJDHsCvybuC_acHVo-bCM25weBsPxsWZ6e1_XN_OirpndH09BNIthF1d9kT31GBQzopbyKBS4"/>
+</div>
+<div class="font-bold text-sm text-on-surface">Alex Rivera</div>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-on-surface-variant">alex.r@teman.io</td>
+<td class="px-6 py-4">
+<span class="text-xs font-medium px-2 py-1 bg-secondary-container text-on-secondary-container rounded-md">Developer</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex gap-1">
+<span class="text-[10px] font-bold bg-surface-container px-2 py-0.5 rounded text-primary">React</span>
+<span class="text-[10px] font-bold bg-surface-container px-2 py-0.5 rounded text-primary">Node.js</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-1.5 text-xs font-medium text-on-surface-variant">
+<span class="w-2 h-2 rounded-full bg-slate-300"></span> Offline
+                                    </div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-1 text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-lg">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full overflow-hidden bg-primary-container">
+<img alt="James Wilson" class="w-full h-full object-cover" data-alt="Portrait of James Wilson" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJjfCvY3dnj_Dd2Xt-10VIDEJUWwJtKJut5BrbBLpsib9Xl9TOjXnU1B14g2x9Vbiy2zhWVs8n0rD6m1sij8SrCDl7HBp-0hkRY-1A1FgneMbyb64DXjJg_ARiSAOMoChdsZXavecRm0_IuG1BiDQ4L1JZyB5uFqPldOCYpaoP4yi1uM4vcHn7H6dPVp8c-01-OY-hWVVnfw1xLJvPk1AZPJ95MMlCGGltUyOSkdB7jr-dDdwDIgbSlViq8qyHyhe3eRbFaWmkIPQ"/>
+</div>
+<div class="font-bold text-sm text-on-surface">James Wilson</div>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-on-surface-variant">j.wilson@teman.io</td>
+<td class="px-6 py-4">
+<span class="text-xs font-medium px-2 py-1 bg-secondary-container text-on-secondary-container rounded-md">Analyst</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex gap-1">
+<span class="text-[10px] font-bold bg-surface-container px-2 py-0.5 rounded text-primary">Data Viz</span>
+<span class="text-[10px] font-bold bg-surface-container px-2 py-0.5 rounded text-primary">SQL</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-1.5 text-xs font-medium text-emerald-600">
+<span class="w-2 h-2 rounded-full bg-emerald-500"></span> Online
+                                    </div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-1 text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-lg">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full overflow-hidden bg-primary-container">
+<img alt="Elena Popa" class="w-full h-full object-cover" data-alt="Portrait of Elena Popa" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD4S_1QfyEjT7NhGbzpoQJUsetuXhppA59J1juS6TZa_4YiqyVlwQTVLg5IvpsxIQ3LlpUpft0ydJUL8peU7As89UxKkY47IisLRgsY7LxEQm5LLbAmiTfjvBkV1EC1bWgE8mL0wmpk3svdd0WUdUwXZmsKrhYSah_OdOc6NAhtiCY7WfojH8Gh4-sBqOvy-uToFpVv8Doe6T900IAgCqDGXEs1xNuZAhQglWwv2hFebnSztNHveE1qUucaFnKvkXdJZPE5AhVMflQ"/>
+</div>
+<div class="font-bold text-sm text-on-surface">Elena Popa</div>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-on-surface-variant">e.popa@teman.io</td>
+<td class="px-6 py-4">
+<span class="text-xs font-medium px-2 py-1 bg-secondary-container text-on-secondary-container rounded-md">Project Manager</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex gap-1">
+<span class="text-[10px] font-bold bg-surface-container px-2 py-0.5 rounded text-primary">Agile</span>
+<span class="text-[10px] font-bold bg-surface-container px-2 py-0.5 rounded text-primary">Scrum</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-1.5 text-xs font-medium text-on-surface-variant">
+<span class="w-2 h-2 rounded-full bg-slate-300"></span> Offline
+                                    </div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-1 text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-lg">more_vert</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="p-4 bg-surface-container-low/30 flex justify-between items-center text-xs font-medium text-on-surface-variant">
+<span>Showing 4 of 24 members</span>
+<div class="flex gap-1">
+<button class="w-8 h-8 rounded border border-outline-variant/20 flex items-center justify-center hover:bg-white">1</button>
+<button class="w-8 h-8 rounded border border-outline-variant/20 flex items-center justify-center hover:bg-white">2</button>
+<button class="w-8 h-8 rounded border border-outline-variant/20 flex items-center justify-center hover:bg-white">3</button>
+<button class="w-8 h-8 rounded border border-outline-variant/20 flex items-center justify-center hover:bg-white">...</button>
+<button class="w-8 h-8 rounded border border-outline-variant/20 flex items-center justify-center hover:bg-white">6</button>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 right-0 bg-surface shadow-2xl flex justify-around py-3 px-6 z-50">
+<button class="flex flex-col items-center gap-1 text-slate-400">
+<span class="material-symbols-outlined">home</span>
+<span class="text-[10px] font-bold">Home</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-400">
+<span class="material-symbols-outlined">group</span>
+<span class="text-[10px] font-bold">Members</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">hub</span>
+<span class="text-[10px] font-bold">Teams</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-400">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-[10px] font-bold">Settings</span>
+</button>
+</nav>
+</body></html>

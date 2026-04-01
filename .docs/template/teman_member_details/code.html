@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Member Details - TeMan</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-surface": "#113069",
+                        "tertiary-container": "#cee5fc",
+                        "on-primary-container": "#00577e",
+                        "surface-container": "#eaedff",
+                        "inverse-on-surface": "#959cb5",
+                        "error": "#9f403d",
+                        "surface-container-highest": "#d9e2ff",
+                        "on-surface-variant": "#445d99",
+                        "surface-dim": "#cdd9ff",
+                        "on-background": "#113069",
+                        "secondary-dim": "#44546a",
+                        "surface": "#faf8ff",
+                        "on-primary-fixed": "#004463",
+                        "primary": "#006591",
+                        "primary-fixed": "#c9e6ff",
+                        "on-primary-fixed-variant": "#00628c",
+                        "on-secondary-container": "#435368",
+                        "inverse-surface": "#060e20",
+                        "on-tertiary-container": "#3e5466",
+                        "on-primary": "#f3f8ff",
+                        "on-tertiary": "#f6f9ff",
+                        "surface-container-low": "#f2f3ff",
+                        "error-container": "#fe8983",
+                        "surface-container-high": "#e2e7ff",
+                        "surface-bright": "#faf8ff",
+                        "tertiary-fixed": "#cee5fc",
+                        "secondary-container": "#d3e4fe",
+                        "primary-dim": "#00587f",
+                        "error-dim": "#4e0309",
+                        "primary-container": "#c9e6ff",
+                        "on-tertiary-fixed-variant": "#485e70",
+                        "background": "#faf8ff",
+                        "surface-variant": "#d9e2ff",
+                        "tertiary-fixed-dim": "#c0d7ed",
+                        "on-secondary-fixed": "#314055",
+                        "on-secondary": "#f7f9ff",
+                        "surface-tint": "#006591",
+                        "tertiary": "#4b6274",
+                        "tertiary-dim": "#3f5668",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed-dim": "#c5d6f0",
+                        "inverse-primary": "#34b5fa",
+                        "secondary-fixed": "#d3e4fe",
+                        "secondary": "#506076",
+                        "on-tertiary-fixed": "#2b4253",
+                        "primary-fixed-dim": "#aadaff",
+                        "on-error": "#fff7f6",
+                        "on-secondary-fixed-variant": "#4d5d73",
+                        "outline-variant": "#98b1f2",
+                        "outline": "#6079b7",
+                        "on-error-container": "#752121"
+                    },
+                    fontFamily: {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, .brand-font { font-family: 'Manrope', sans-serif; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface selection:bg-primary-container">
+<div class="flex min-h-screen">
+<!-- SideNavBar -->
+<aside class="h-screen w-64 left-0 sticky bg-[#f2f3ff] dark:bg-slate-900 flex flex-col p-4 gap-2 transition-all duration-200 ease-in-out">
+<div class="mb-8 px-2 flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">hub</span>
+</div>
+<div>
+<h1 class="font-['Manrope'] text-xl font-black text-[#006591]">TeMan</h1>
+<p class="text-[10px] uppercase tracking-widest text-on-surface-variant font-bold">Management Atelier</p>
+</div>
+</div>
+<nav class="flex-grow space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:text-[#006591] hover:bg-white/50 dark:hover:bg-slate-800/50 rounded-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-medium text-sm">Home</span>
+</a>
+<!-- Active Tab: Members -->
+<a class="flex items-center gap-3 px-4 py-3 bg-white dark:bg-slate-800 text-[#006591] dark:text-sky-300 rounded-lg shadow-sm transition-all duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">group</span>
+<span class="font-medium text-sm">Members</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:text-[#006591] hover:bg-white/50 dark:hover:bg-slate-800/50 rounded-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined">hub</span>
+<span class="font-medium text-sm">Teams</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:text-[#006591] hover:bg-white/50 dark:hover:bg-slate-800/50 rounded-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined">badge</span>
+<span class="font-medium text-sm">Roles</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:text-[#006591] hover:bg-white/50 dark:hover:bg-slate-800/50 rounded-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined">terminal</span>
+<span class="font-medium text-sm">Technologies</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:text-[#006591] hover:bg-white/50 dark:hover:bg-slate-800/50 rounded-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined">layers</span>
+<span class="font-medium text-sm">Stack</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:text-[#006591] hover:bg-white/50 dark:hover:bg-slate-800/50 rounded-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined">insights</span>
+<span class="font-medium text-sm">Analytics</span>
+</a>
+</nav>
+<div class="mt-auto space-y-1">
+<button class="w-full mb-4 bg-gradient-to-r from-primary to-primary-dim text-on-primary py-2.5 rounded-xl font-semibold text-sm shadow-lg shadow-primary/20 flex items-center justify-center gap-2 active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-sm">person_add</span>
+                    Invite Member
+                </button>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:text-[#006591] hover:bg-white/50 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">support_agent</span>
+<span class="font-medium text-sm">Support</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:text-[#006591] hover:bg-white/50 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">manage_accounts</span>
+<span class="font-medium text-sm">Account</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-grow flex flex-col min-w-0">
+<!-- TopAppBar -->
+<header class="w-full top-0 sticky z-10 bg-[#faf8ff] dark:bg-slate-950 flex justify-between items-center px-8 py-4 transition-colors">
+<div class="flex items-center gap-4">
+<nav class="flex items-center gap-2 text-sm text-on-surface-variant font-medium">
+<span class="hover:text-primary cursor-pointer">Members</span>
+<span class="material-symbols-outlined text-xs">chevron_right</span>
+<span class="text-on-surface font-semibold">Member Details</span>
+</nav>
+</div>
+<div class="flex items-center gap-6">
+<div class="hidden md:flex items-center gap-8">
+<a class="text-slate-500 dark:text-slate-400 font-['Manrope'] tracking-tight font-semibold hover:text-[#006591] transition-colors" href="#">Dashboard</a>
+<a class="text-slate-500 dark:text-slate-400 font-['Manrope'] tracking-tight font-semibold hover:text-[#006591] transition-colors" href="#">Reports</a>
+<a class="text-slate-500 dark:text-slate-400 font-['Manrope'] tracking-tight font-semibold hover:text-[#006591] transition-colors" href="#">Settings</a>
+</div>
+<div class="h-8 w-[1px] bg-outline-variant/20 mx-2"></div>
+<div class="flex items-center gap-4">
+<button class="p-2 rounded-full hover:bg-[#f2f3ff] dark:hover:bg-slate-800 transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="w-10 h-10 rounded-full bg-surface-container-highest overflow-hidden cursor-pointer">
+<img alt="User profile" class="w-full h-full object-cover" data-alt="Portrait of the logged in administrator" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD94valUPgzI-LgPkwbkClZE9Z_hzZKgfYW2gGwlhgjOFzZHmHCWEwaPkYKUOPZIw9NLTnlGwDBNWbzhoBqQyfKh9vjqPKp894qckna4cWWPcyNoeKzuppJJ3DK4b1GKhJX5Z0YHDv0ScrGmRggV_BflIv15Je4zjHXEPD2hy_b49i-ExfFACRHA-zRo6NlHMTCj_Tn6qs5VoPvpG_V3DJMNN5ic4d9fiDDSC1r_E-RtJFET2mRjCzn1AVdQPD3VvQF1POe-11FAE0"/>
+</div>
+</div>
+</div>
+</header>
+<div class="p-8 space-y-8 max-w-7xl mx-auto w-full">
+<!-- Profile Header Card -->
+<section class="bg-surface-container-lowest p-8 rounded-xl flex flex-col md:flex-row justify-between items-start md:items-center gap-6 group transition-all duration-300">
+<div class="flex items-center gap-6">
+<div class="relative">
+<div class="w-24 h-24 rounded-full ring-4 ring-primary-container p-1 bg-white">
+<img alt="Member" class="w-full h-full rounded-full object-cover" data-alt="Close up portrait of Marcus Holloway" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA0gaXZN7a9qNKsoTQlG8t3OxzIdBYpZaMU3qXs4vEUY4MwyGTH-ys0zMsVVtrlGcId-9Mi6KJFySVq5256kfApQ68EflAJD53Vk_o6QUiJxVhdOOSCwGHkolPoGUBrB7T5pmCEm8mTqDhQH0heDwSSIDvoqmkcTFs5uAmylmnTDcRzX5EWsHzCenMi4V5rUUUp5hw3Asu3pYrPpBSg8vwY9IN_MIShErE8NzZrn_fm_9vAuuGrJi3qWmcOgl9FJsmSBWhvpufUo08"/>
+</div>
+<span class="absolute bottom-1 right-1 w-6 h-6 bg-white rounded-full flex items-center justify-center">
+<span class="w-4 h-4 bg-emerald-500 rounded-full border-2 border-white"></span>
+</span>
+</div>
+<div class="space-y-1">
+<div class="flex items-center gap-3">
+<h2 class="text-3xl font-extrabold text-on-surface tracking-tight">Marcus Holloway</h2>
+<span class="px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container text-xs font-bold uppercase tracking-wider">Active</span>
+</div>
+<p class="text-on-surface-variant flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">mail</span>
+                                marcus.h@teman-atelier.com
+                            </p>
+</div>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center gap-2 px-5 py-2.5 bg-surface-container-highest text-on-surface font-semibold rounded-xl hover:bg-surface-container-high transition-colors active:scale-95">
+<span class="material-symbols-outlined text-lg">share</span>
+                            Share Profile
+                        </button>
+<button class="flex items-center gap-2 px-6 py-2.5 bg-gradient-to-r from-primary to-primary-dim text-on-primary font-semibold rounded-xl shadow-lg shadow-primary/10 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">edit</span>
+                            Edit Member
+                        </button>
+</div>
+</section>
+<!-- Bento Grid Content -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Left Column: Stats & Roles -->
+<div class="lg:col-span-1 space-y-8">
+<!-- Professional Info -->
+<div class="bg-surface-container-lowest p-6 rounded-xl space-y-6">
+<h3 class="label-md uppercase tracking-[0.1em] text-on-surface-variant font-bold text-xs flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+                                Professional Info
+                            </h3>
+<div class="space-y-4">
+<div class="flex justify-between items-center py-2 border-b border-outline-variant/10">
+<span class="text-on-surface-variant text-sm">Username</span>
+<span class="font-semibold text-on-surface">@mholloway</span>
+</div>
+<div class="flex justify-between items-center py-2 border-b border-outline-variant/10">
+<span class="text-on-surface-variant text-sm">Expertise</span>
+<span class="font-semibold text-on-surface">8+ Years</span>
+</div>
+<div class="flex justify-between items-center py-2 border-b border-outline-variant/10">
+<span class="text-on-surface-variant text-sm">Initial Date</span>
+<span class="font-semibold text-on-surface">Oct 12, 2021</span>
+</div>
+<div class="flex justify-between items-center py-2">
+<span class="text-on-surface-variant text-sm">Assigned Team</span>
+<span class="inline-flex items-center gap-2 px-3 py-1 bg-primary-container text-on-primary-container rounded-lg text-xs font-bold">
+<span class="material-symbols-outlined text-xs">rocket_launch</span>
+                                        CYBER_OPS
+                                    </span>
+</div>
+</div>
+</div>
+<!-- Organizational Roles -->
+<div class="bg-surface-container-lowest p-6 rounded-xl space-y-6">
+<h3 class="label-md uppercase tracking-[0.1em] text-on-surface-variant font-bold text-xs flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+                                Organizational Roles
+                            </h3>
+<div class="flex flex-wrap gap-2">
+<div class="flex items-center gap-2 px-4 py-2 bg-surface-container-low text-on-surface rounded-lg text-sm font-medium">
+<span class="material-symbols-outlined text-primary text-lg">architecture</span>
+                                    System Architect
+                                </div>
+<div class="flex items-center gap-2 px-4 py-2 bg-surface-container-low text-on-surface rounded-lg text-sm font-medium">
+<span class="material-symbols-outlined text-primary text-lg">security</span>
+                                    Security Auditor
+                                </div>
+<div class="flex items-center gap-2 px-4 py-2 bg-surface-container-low text-on-surface rounded-lg text-sm font-medium">
+<span class="material-symbols-outlined text-primary text-lg">group_work</span>
+                                    Mentor
+                                </div>
+</div>
+</div>
+</div>
+<!-- Right Column: Technical & Stack -->
+<div class="lg:col-span-2 space-y-8">
+<!-- Technical Expertise -->
+<div class="bg-surface-container-lowest p-8 rounded-xl space-y-8 relative overflow-hidden">
+<!-- Background Decoration -->
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full -mr-16 -mt-16 blur-3xl"></div>
+<div class="flex justify-between items-center">
+<h3 class="label-md uppercase tracking-[0.1em] text-on-surface-variant font-bold text-xs flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+                                    Technical Expertise
+                                </h3>
+<span class="text-xs text-primary font-bold">12 Skills Identified</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="p-4 rounded-xl bg-surface-container-low/50 hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-4 mb-3">
+<div class="w-10 h-10 rounded-lg bg-[#61DAFB]/10 flex items-center justify-center text-[#61DAFB]">
+<span class="material-symbols-outlined">data_object</span>
+</div>
+<span class="font-bold">React &amp; Frontend</span>
+</div>
+<div class="w-full bg-outline-variant/10 h-1.5 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[95%]"></div>
+</div>
+</div>
+<div class="p-4 rounded-xl bg-surface-container-low/50 hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-4 mb-3">
+<div class="w-10 h-10 rounded-lg bg-[#339933]/10 flex items-center justify-center text-[#339933]">
+<span class="material-symbols-outlined">settings_ethernet</span>
+</div>
+<span class="font-bold">Node.js Ecosystem</span>
+</div>
+<div class="w-full bg-outline-variant/10 h-1.5 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[88%]"></div>
+</div>
+</div>
+<div class="p-4 rounded-xl bg-surface-container-low/50 hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-4 mb-3">
+<div class="w-10 h-10 rounded-lg bg-[#3776AB]/10 flex items-center justify-center text-[#3776AB]">
+<span class="material-symbols-outlined">code_blocks</span>
+</div>
+<span class="font-bold">Python Automation</span>
+</div>
+<div class="w-full bg-outline-variant/10 h-1.5 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[72%]"></div>
+</div>
+</div>
+<div class="p-4 rounded-xl bg-surface-container-low/50 hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-4 mb-3">
+<div class="w-10 h-10 rounded-lg bg-[#FF9900]/10 flex items-center justify-center text-[#FF9900]">
+<span class="material-symbols-outlined">cloud_queue</span>
+</div>
+<span class="font-bold">AWS Architecture</span>
+</div>
+<div class="w-full bg-outline-variant/10 h-1.5 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[65%]"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Project Stack -->
+<div class="bg-surface-container-lowest p-8 rounded-xl space-y-6">
+<h3 class="label-md uppercase tracking-[0.1em] text-on-surface-variant font-bold text-xs flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+                                Project Stack
+                            </h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="flex items-start gap-4 p-4 border border-outline-variant/10 rounded-xl hover:border-primary/30 transition-all cursor-default group">
+<div class="p-2 bg-primary-container rounded-lg text-primary">
+<span class="material-symbols-outlined">layers</span>
+</div>
+<div>
+<h4 class="font-bold text-on-surface mb-1">MERN Stack</h4>
+<p class="text-sm text-on-surface-variant leading-relaxed">Primary choice for enterprise dashboards and real-time collaborative tools.</p>
+</div>
+</div>
+<div class="flex items-start gap-4 p-4 border border-outline-variant/10 rounded-xl hover:border-primary/30 transition-all cursor-default">
+<div class="p-2 bg-tertiary-container rounded-lg text-on-tertiary-container">
+<span class="material-symbols-outlined">lan</span>
+</div>
+<div>
+<h4 class="font-bold text-on-surface mb-1">DevOps Suite</h4>
+<p class="text-sm text-on-surface-variant leading-relaxed">Docker, Kubernetes, and GitHub Actions for automated deployment pipelines.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Growth & Activity (Extra Bento Card) -->
+<div class="bg-primary/5 p-8 rounded-xl border border-primary/10 flex flex-col md:flex-row items-center justify-between gap-6">
+<div>
+<h4 class="text-xl font-bold text-on-surface mb-1">Team Contribution Index</h4>
+<p class="text-on-surface-variant">Marcus is in the top 5% of contributors for the current quarter.</p>
+</div>
+<div class="flex items-center gap-4">
+<div class="text-center">
+<span class="block text-2xl font-black text-primary tracking-tighter">98.4%</span>
+<span class="text-[10px] uppercase font-bold text-on-surface-variant">Reliability</span>
+</div>
+<div class="w-px h-10 bg-outline-variant/30"></div>
+<div class="text-center">
+<span class="block text-2xl font-black text-primary tracking-tighter">+12</span>
+<span class="text-[10px] uppercase font-bold text-on-surface-variant">Commits/Day</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

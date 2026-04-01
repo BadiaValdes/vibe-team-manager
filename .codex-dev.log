@@ -1,0 +1,19 @@
+
+> team-manager@0.1.0 dev C:\Users\JE\Documents\Mio\Proy\POC\VibeCode\team-manager
+> next dev
+
+⚠ Port 3000 is in use by process 38416, using available port 3002 instead.
+▲ Next.js 16.2.0 (Turbopack)
+- Local:         http://localhost:3002
+- Network:       http://192.168.1.108:3002
+✓ Ready in 770ms
+⨯ Another next dev server is already running.
+
+- Local:        http://localhost:3001
+- PID:          39152
+- Dir:          C:\Users\JE\Documents\Mio\Proy\POC\VibeCode\team-manager
+- Log:          .next\dev\logs\next-development.log
+
+Run taskkill /PID 39152 /F to stop it.
+[?25h
+ ELIFECYCLE  Command failed with exit code 1.

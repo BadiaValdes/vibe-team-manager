@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TeMan - Members Directory</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-primary": "#f3f8ff",
+              "on-secondary-container": "#435368",
+              "surface-container-high": "#e2e7ff",
+              "on-tertiary": "#f6f9ff",
+              "on-tertiary-fixed": "#2b4253",
+              "surface-container-highest": "#d9e2ff",
+              "surface-container": "#eaedff",
+              "inverse-surface": "#060e20",
+              "surface-container-low": "#f2f3ff",
+              "secondary-dim": "#44546a",
+              "tertiary-container": "#cee5fc",
+              "surface-container-lowest": "#ffffff",
+              "surface-tint": "#006591",
+              "primary-fixed": "#c9e6ff",
+              "inverse-on-surface": "#959cb5",
+              "on-primary-container": "#00577e",
+              "surface-bright": "#faf8ff",
+              "secondary-fixed-dim": "#c5d6f0",
+              "primary-dim": "#00587f",
+              "on-surface-variant": "#445d99",
+              "on-error": "#fff7f6",
+              "outline-variant": "#98b1f2",
+              "secondary-container": "#d3e4fe",
+              "error-container": "#fe8983",
+              "on-secondary": "#f7f9ff",
+              "tertiary-fixed": "#cee5fc",
+              "primary-container": "#c9e6ff",
+              "on-primary-fixed-variant": "#00628c",
+              "tertiary-dim": "#3f5668",
+              "on-secondary-fixed-variant": "#4d5d73",
+              "on-primary-fixed": "#004463",
+              "tertiary": "#4b6274",
+              "inverse-primary": "#34b5fa",
+              "primary-fixed-dim": "#aadaff",
+              "background": "#faf8ff",
+              "on-error-container": "#752121",
+              "on-background": "#113069",
+              "secondary-fixed": "#d3e4fe",
+              "surface-variant": "#d9e2ff",
+              "surface-dim": "#cdd9ff",
+              "on-surface": "#113069",
+              "on-tertiary-container": "#3e5466",
+              "tertiary-fixed-dim": "#c0d7ed",
+              "outline": "#6079b7",
+              "surface": "#faf8ff",
+              "on-tertiary-fixed-variant": "#485e70",
+              "on-secondary-fixed": "#314055",
+              "secondary": "#506076",
+              "primary": "#006591",
+              "error": "#9f403d",
+              "error-dim": "#4e0309"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+    </style>
+</head>
+<body class="bg-background font-body text-on-background selection:bg-primary-container">
+<!-- SideNavBar Shell -->
+<aside class="fixed left-0 top-0 h-full flex flex-col z-40 h-screen w-64 border-r-0 bg-slate-50 dark:bg-slate-950 font-manrope antialiased tracking-tight">
+<div class="p-6 flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined" data-icon="hub">hub</span>
+</div>
+<div>
+<h1 class="text-xl font-extrabold text-sky-800 dark:text-sky-200">TeMan</h1>
+<p class="text-xs text-on-surface-variant opacity-70">Management</p>
+</div>
+</div>
+<nav class="flex-1 px-4 mt-4 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-500 dark:text-slate-400 hover:text-sky-600 dark:hover:text-sky-300 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-all duration-200 rounded-lg group" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-medium">Home</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-sky-700 dark:text-sky-400 font-semibold border-r-4 border-sky-700 dark:border-sky-400 bg-sky-50/50 dark:bg-sky-900/20 translate-x-1 transition-transform rounded-l-lg" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-semibold">Members</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-500 dark:text-slate-400 hover:text-sky-600 dark:hover:text-sky-300 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-all duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="hub">hub</span>
+<span class="font-medium">Teams</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-500 dark:text-slate-400 hover:text-sky-600 dark:hover:text-sky-300 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-all duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="category">category</span>
+<span class="font-medium">Nomenclators</span>
+</a>
+</nav>
+<div class="mt-auto px-4 py-6 space-y-1 border-t border-slate-100 dark:border-slate-800">
+<button class="w-full mb-4 py-2.5 bg-primary text-on-primary rounded-xl font-semibold text-sm shadow-md shadow-primary/20 hover:brightness-110 transition-all">
+                New Project
+            </button>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 dark:text-slate-400 hover:text-sky-600 dark:hover:text-sky-300 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="text-sm font-medium">Settings</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 dark:text-slate-400 hover:text-sky-600 dark:hover:text-sky-300 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="text-sm font-medium">Logout</span>
+</a>
+</div>
+</aside>
+<!-- TopNavBar Shell -->
+<header class="flex justify-between items-center h-16 px-8 sticky top-0 w-full z-30 ml-64 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl shadow-sm dark:shadow-none">
+<div class="flex items-center gap-8">
+<div class="relative w-72">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-lg" data-icon="search">search</span>
+<input class="w-full bg-surface-container-low border-none rounded-full py-2 pl-10 pr-4 text-sm focus:ring-2 focus:ring-primary/20 placeholder:text-on-surface-variant/50" placeholder="Search resources..." type="text"/>
+</div>
+<nav class="hidden md:flex items-center gap-6">
+<a class="text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-sky-600 transition-all" href="#">Dashboard</a>
+<a class="text-sm font-medium text-sky-700 dark:text-sky-400 border-b-2 border-sky-700" href="#">Analytics</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="flex items-center gap-2 px-4 py-2 text-sm font-semibold text-sky-700 bg-sky-50 rounded-full hover:bg-sky-100 transition-transform scale-95 active:scale-100">
+                Invite Member
+            </button>
+<div class="h-6 w-px bg-slate-200 dark:bg-slate-800 mx-1"></div>
+<button class="p-2 text-on-surface-variant hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full transition-all">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full transition-all">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+</button>
+<img alt="User Profile Avatar" class="w-8 h-8 rounded-full border-2 border-primary-container" data-alt="Corporate professional user avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDJy3JykLl5UzLuLp27tBaah4LoUxZOIbln1Y6YFozvaUKiDZ-ZfRJH411sV-_fOkjAfCC9C8F1anM_ZWiVOUPXs82ZRRVnlNisMQgRoXCk18YVpuqEsQZGp3BZcRockoQ6P5q3Ggepza8302kI3hV-O5NQIK_2uFjg29ahmpbE__gOQObtl03LbqsrOCXMzOHBdkt5K4-Uj_2SePrk377CpK8j5_Kbmaj6Nydqc4KAOje2EhPqntAv4EeHnefB_8kEe8gf5tYzTvk"/>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="ml-64 p-8 min-h-[calc(100vh-64px)]">
+<!-- Header Section -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+<div>
+<h2 class="text-4xl font-extrabold font-headline tracking-tight text-on-surface mb-2">Members Directory</h2>
+<p class="text-on-surface-variant font-medium">Manage your team structure and individual access rights.</p>
+</div>
+<div class="flex items-center gap-3">
+<button class="flex items-center gap-2 bg-gradient-to-r from-primary to-primary-dim text-on-primary px-6 py-3 rounded-xl font-bold shadow-lg shadow-primary/20 hover:shadow-xl hover:brightness-105 transition-all">
+<span class="material-symbols-outlined" data-icon="person_add">person_add</span>
+                    Create Member
+                </button>
+</div>
+</div>
+<!-- Dashboard Canvas (Bento Style & Atmospheric Depth) -->
+<div class="grid grid-cols-12 gap-6">
+<!-- Filters & Stats (Top Row) -->
+<div class="col-span-12 flex flex-wrap items-center gap-4 mb-2">
+<div class="flex-1 flex gap-2">
+<div class="relative group">
+<button class="flex items-center gap-2 px-4 py-2.5 bg-surface-container-low text-on-surface rounded-xl font-medium text-sm hover:bg-surface-container transition-all">
+<span class="material-symbols-outlined text-sm" data-icon="filter_list">filter_list</span>
+                            Role: All
+                        </button>
+</div>
+<div class="relative">
+<button class="flex items-center gap-2 px-4 py-2.5 bg-surface-container-low text-on-surface rounded-xl font-medium text-sm hover:bg-surface-container transition-all">
+                            Team: All
+                        </button>
+</div>
+<div class="relative">
+<button class="flex items-center gap-2 px-4 py-2.5 bg-surface-container-low text-on-surface rounded-xl font-medium text-sm hover:bg-surface-container transition-all">
+                            Status: Active
+                        </button>
+</div>
+</div>
+<div class="text-sm font-label uppercase tracking-widest text-on-surface-variant opacity-60">
+                    Showing 1-10 of 150
+                </div>
+</div>
+<!-- Main Data Table Container -->
+<div class="col-span-12 bg-surface-container-lowest rounded-3xl overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low/50">
+<th class="px-6 py-5 text-sm font-label uppercase tracking-widest text-on-surface-variant">
+<div class="flex items-center gap-2 cursor-pointer hover:text-primary transition-colors">
+                                        Name
+                                        <span class="material-symbols-outlined text-xs" data-icon="swap_vert">swap_vert</span>
+</div>
+</th>
+<th class="px-6 py-5 text-sm font-label uppercase tracking-widest text-on-surface-variant">Username</th>
+<th class="px-6 py-5 text-sm font-label uppercase tracking-widest text-on-surface-variant">Team</th>
+<th class="px-6 py-5 text-sm font-label uppercase tracking-widest text-on-surface-variant">Role</th>
+<th class="px-6 py-5 text-sm font-label uppercase tracking-widest text-on-surface-variant">Expertise</th>
+<th class="px-6 py-5 text-sm font-label uppercase tracking-widest text-on-surface-variant">Status</th>
+<th class="px-6 py-5 text-sm font-label uppercase tracking-widest text-on-surface-variant text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/10">
+<!-- Row 1 -->
+<tr class="group hover:bg-surface-container-low transition-colors duration-200">
+<td class="px-6 py-5">
+<div class="flex items-center gap-4">
+<img alt="Member Avatar" class="w-10 h-10 rounded-full bg-surface-container" data-alt="Smiling software engineer portrait" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA0XnWHBjQVo1Jh05punPcTNVZMg4oIxoGzak4t--pJgDkmx19y7KgIKitPXT0c8Z6EPXju3mzAGmB5kPJ8G_Rn9k5Z2ysmOkRcXnAeZ-7GuXeIeTNzs5Wem32YDrXJckV8esvU8eAJ0BG5wBCIfcGBKdzbKHIjf43-L2iy14YCWl8pjoLamaM9FlQniZd2hVOgadSv9FVaTC-HTDlxdg5skkA0MJgDcOAVAgPRcX5WZY0Tb-P8ut6GgHSanrvflUIiTNLVGzlTJIQ"/>
+<div>
+<div class="font-bold text-on-surface">Alex Thompson</div>
+<div class="text-xs text-on-surface-variant">alex.t@teman.com</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-5 font-medium text-sm text-on-surface-variant">@athompson</td>
+<td class="px-6 py-5">
+<span class="px-3 py-1 bg-secondary-container text-on-secondary-container rounded-full text-xs font-semibold">Core Engine</span>
+</td>
+<td class="px-6 py-5">
+<span class="px-3 py-1 bg-tertiary-container text-on-tertiary-container rounded-full text-xs font-semibold">Senior Lead</span>
+</td>
+<td class="px-6 py-5 text-sm font-medium text-on-surface">8 Years</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-1.5 text-xs font-bold text-primary">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+                                        ACTIVE
+                                    </div>
+</td>
+<td class="px-6 py-5 text-right">
+<div class="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-2 hover:bg-white rounded-lg text-on-surface-variant hover:text-primary transition-all">
+<span class="material-symbols-outlined" data-icon="visibility">visibility</span>
+</button>
+<button class="p-2 hover:bg-white rounded-lg text-on-surface-variant hover:text-primary transition-all">
+<span class="material-symbols-outlined" data-icon="edit">edit</span>
+</button>
+<button class="p-2 hover:bg-white rounded-lg text-error hover:text-error-dim transition-all">
+<span class="material-symbols-outlined" data-icon="delete">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="group hover:bg-surface-container-low transition-colors duration-200">
+<td class="px-6 py-5">
+<div class="flex items-center gap-4">
+<img alt="Member Avatar" class="w-10 h-10 rounded-full bg-surface-container" data-alt="Female designer headshot avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAM_L3tdMszJxe1yMP5VSVz_iFfRUHXZNqN5yNYAV3byFFIcVCmW_nI6s_yNqS-mTyD2kHGRIem5gXNkbH_RvBIQ-1tZsAPw1trrMPukaxw1xBcQJJhuRVE6ydlIPSzXT-EfA_0Ba1uos4V36rYllLdKsv_tcUeqBEzCHeB3eDDLg10iDBED8Y23F1-42EGw5XpWDfEMMgULNU8ekVv4Ccxub6oyV2tybnhpOhoVt5BTBERkFlmK0hLNlh5djksZvtv_i36nORswDg"/>
+<div>
+<div class="font-bold text-on-surface">Sarah Jenkins</div>
+<div class="text-xs text-on-surface-variant">s.jenkins@teman.com</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-5 font-medium text-sm text-on-surface-variant">@sarahj_ux</td>
+<td class="px-6 py-5">
+<span class="px-3 py-1 bg-secondary-container text-on-secondary-container rounded-full text-xs font-semibold">Design Ops</span>
+</td>
+<td class="px-6 py-5">
+<span class="px-3 py-1 bg-tertiary-container text-on-tertiary-container rounded-full text-xs font-semibold">Product Designer</span>
+</td>
+<td class="px-6 py-5 text-sm font-medium text-on-surface">5 Years</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-1.5 text-xs font-bold text-primary">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+                                        ACTIVE
+                                    </div>
+</td>
+<td class="px-6 py-5 text-right">
+<div class="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-2 hover:bg-white rounded-lg text-on-surface-variant hover:text-primary transition-all">
+<span class="material-symbols-outlined" data-icon="visibility">visibility</span>
+</button>
+<button class="p-2 hover:bg-white rounded-lg text-on-surface-variant hover:text-primary transition-all">
+<span class="material-symbols-outlined" data-icon="edit">edit</span>
+</button>
+<button class="p-2 hover:bg-white rounded-lg text-error hover:text-error-dim transition-all">
+<span class="material-symbols-outlined" data-icon="delete">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3 (Inactive Example) -->
+<tr class="group hover:bg-surface-container-low transition-colors duration-200">
+<td class="px-6 py-5">
+<div class="flex items-center gap-4">
+<img alt="Member Avatar" class="w-10 h-10 rounded-full bg-surface-container" data-alt="Portrait of male web developer" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDXOEbDYvKN2LetHb6aj4rLPBPrBEBA6a0UEzaVKZQzwwl4v8k5wC_unDlWoGKGgr-hlgQRMcS8diV_krkZlufHDYWxVugFsro7OD7weP1kj3CpJp96PDnug6keXnIN2fFWn8QivDaARlbf6RztXpLAoy7PBp3nW_UwZOUAVNcj9G81IgU9SCOFR3iM5_SxB4X8XMQCveMDtGrfcEZ21kX3Ab0kVkKBWGVm3mQi79R1MQnM4OJVBMUIaJvtDSZQFHNGzhUm9Xf_0sg"/>
+<div>
+<div class="font-bold text-on-surface">Marcus Chen</div>
+<div class="text-xs text-on-surface-variant">m.chen@teman.com</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-5 font-medium text-sm text-on-surface-variant">@mchen_dev</td>
+<td class="px-6 py-5">
+<span class="px-3 py-1 bg-secondary-container text-on-secondary-container rounded-full text-xs font-semibold">Infrastructure</span>
+</td>
+<td class="px-6 py-5">
+<span class="px-3 py-1 bg-tertiary-container text-on-tertiary-container rounded-full text-xs font-semibold">DevOps</span>
+</td>
+<td class="px-6 py-5 text-sm font-medium text-on-surface">12 Years</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-1.5 text-xs font-bold text-on-surface-variant/40">
+<span class="w-2 h-2 rounded-full bg-on-surface-variant/20"></span>
+                                        OFFLINE
+                                    </div>
+</td>
+<td class="px-6 py-5 text-right">
+<div class="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-2 hover:bg-white rounded-lg text-on-surface-variant hover:text-primary transition-all">
+<span class="material-symbols-outlined" data-icon="visibility">visibility</span>
+</button>
+<button class="p-2 hover:bg-white rounded-lg text-on-surface-variant hover:text-primary transition-all">
+<span class="material-symbols-outlined" data-icon="edit">edit</span>
+</button>
+<button class="p-2 hover:bg-white rounded-lg text-error hover:text-error-dim transition-all">
+<span class="material-symbols-outlined" data-icon="delete">delete</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination Bar -->
+<div class="px-8 py-6 bg-surface-container-low/30 border-t border-outline-variant/10 flex items-center justify-between">
+<div class="flex items-center gap-4">
+<span class="text-sm font-medium text-on-surface-variant">Rows per page:</span>
+<select class="bg-transparent border-none text-sm font-bold text-on-surface focus:ring-0 cursor-pointer">
+<option>10</option>
+<option>20</option>
+<option>50</option>
+</select>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 text-on-surface-variant hover:text-primary disabled:opacity-30" disabled="">
+<span class="material-symbols-outlined" data-icon="chevron_left">chevron_left</span>
+</button>
+<div class="flex gap-1">
+<button class="w-8 h-8 rounded-lg bg-primary text-on-primary text-xs font-bold">1</button>
+<button class="w-8 h-8 rounded-lg hover:bg-surface-container text-on-surface text-xs font-bold">2</button>
+<button class="w-8 h-8 rounded-lg hover:bg-surface-container text-on-surface text-xs font-bold">3</button>
+<span class="px-2 self-end text-on-surface-variant">...</span>
+<button class="w-8 h-8 rounded-lg hover:bg-surface-container text-on-surface text-xs font-bold">15</button>
+</div>
+<button class="p-2 text-on-surface-variant hover:text-primary">
+<span class="material-symbols-outlined" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Contextual Insight Card (Editorial Touch) -->
+<div class="col-span-12 lg:col-span-4 mt-8">
+<div class="bg-gradient-to-br from-primary-container to-surface-container p-8 rounded-3xl relative overflow-hidden group">
+<div class="relative z-10">
+<h3 class="text-2xl font-extrabold font-headline text-on-primary-container mb-2">Team Growth</h3>
+<p class="text-on-primary-container/70 mb-6 font-medium leading-relaxed">You've onboarded 12 new members this month. Your most active team is <span class="text-primary font-bold underline underline-offset-4">Core Engine</span>.</p>
+<button class="flex items-center gap-2 text-sm font-bold text-on-primary-fixed-variant hover:gap-3 transition-all">
+                            View Report
+                            <span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+<span class="material-symbols-outlined absolute -right-4 -bottom-4 text-9xl text-on-primary-container/5 opacity-50 group-hover:scale-110 transition-transform" data-icon="trending_up">trending_up</span>
+</div>
+</div>
+</div>
+</main>
+</body></html>

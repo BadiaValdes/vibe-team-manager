@@ -1,0 +1,10 @@
+
+> team-manager@0.1.0 dev C:\Users\JE\Documents\Mio\Proy\POC\VibeCode\team-manager
+> next dev
+
+▲ Next.js 16.2.0 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://192.168.1.108:3000
+✓ Ready in 771ms
+
+ GET / 200 in 653ms (next.js: 261ms, application-code: 392ms)

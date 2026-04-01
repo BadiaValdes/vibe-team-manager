@@ -33,61 +33,19 @@ Apply instructions in this order:
 - Use `.docs` as project guidance when relevant documentation already exists.
 - If a requirement is unclear and the decision could affect architecture, ask before proceeding.
 
-# Tech Stack
-
-- Language: TypeScript
-- Framework: Next.js with App Router
-- Styling: Tailwind CSS
-- UI Library: shadcn/ui
-- HTTP Library: Axios
-- Database: Supabase
-- Authentication: NextAuth.js
-- State Management: Zustand
-- Forms: React Hook Form
-- Validation: Zod
-- Testing: Jest and React Testing Library
-- Linting: ESLint
-- Formatting: Prettier
-- Version Control: Git
-
 # Dependency Rule
 
 - If a requested task requires a missing dependency from the declared tech stack, install only the minimum necessary package set.
 - Do not install optional tooling unless the task needs it.
 
-# Architecture Rules
-
-Separate business logic from presentation logic.
-
-- `service`: backend calls and external integrations
-- `controller`: data orchestration between UI and services
-- `ui`: feature-specific presentation components
-- `hooks`: feature-specific hooks
-- `constants`: feature-specific constants
-- `types`: feature-specific types
-
-The main screen-level component should consume data through the corresponding controller when the feature has business flow or data orchestration needs.
-
-# Project Structure
-
-- `app`: application routes and layouts
-- `app/(root)`: main business pages when route groups are needed
-- `components`: reusable cross-feature components
-- `components/ui`: shadcn/ui components
-- `shared`: reusable constants, utilities, hooks, stores, and shared helpers
-- `features/[feature-name]/controller`: feature controllers
-- `features/[feature-name]/service`: feature services
-- `features/[feature-name]/hooks`: feature hooks
-- `features/[feature-name]/constants`: feature constants
-- `features/[feature-name]/types`: feature types
-- `features/[feature-name]/ui`: feature UI components
-
 # Styling Rules
 
 - Use Tailwind CSS for styling.
 - Use the style decisions documented in `.docs/STYLE.md` when building or modifying UI.
-- Prefer reusable UI primitives from `components/ui` before creating new generic components.
-- Keep feature-specific UI in `features/[feature-name]/ui`.
+- Prefer reusable UI primitives from `src/components/ui` before creating new generic components.
+- Use `COMPONENT.md` as the reference catalog of reusable components before creating new shared UI.
+- When creating a new generic reusable component under `src/components`, add its description to `COMPONENT.md`.
+- Keep feature-specific UI in `src/features/[feature-name]/ui`.
 
 # Documentation Rules
 
@@ -100,6 +58,11 @@ Important changes include:
 - modifying the behavior or structure of an existing feature
 - introducing a new shared architectural pattern
 - changing project-wide configuration that affects development workflow
+
+# Design Rules
+
+- Use the design decisions documented in `.docs/DESIGN.md` when building or modifying UI.
+- Usa este estilo de stich https://stitch.withgoogle.com/projects/3969531164709619868?pli=1 usa el MCP para conectarte
 
 # Testing Rules
 
@@ -139,3 +102,24 @@ Ask before proceeding if:
 - there are multiple valid folder locations and the codebase does not already establish one
 - a new dependency or integration has broad impact and is not clearly required by the task
 - a security-sensitive decision is involved
+
+# Spec Development
+
+When I ask to create a new spec, you must ask me the following questions:
+
+- What is the name of the spec?
+- What is the scope of the spec?
+- What is the out of scope of the spec?
+- What is the data model of the spec?
+- What is the seed mock data of the spec?
+- Is there any backend to integrate with?
+- What is the UI requirements of the spec?
+- What is the validation rules of the spec?
+- What restriction must be applied to the data in the spec?
+- What is the business rules of the spec?
+- What is the UX states of the spec?
+- What is the acceptance criteria of the spec?
+- What is the flow to access the feature in the UI?
+- What is the flow of delete action in the UI?
+- How the UI will handle the create, edit and delete actions?
+- What is the flow of pagination in the UI?

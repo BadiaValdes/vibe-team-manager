@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TeMan - Roles Management</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&amp;family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-primary": "#f3f8ff",
+                        "on-secondary-container": "#435368",
+                        "surface-container-high": "#e2e7ff",
+                        "on-tertiary": "#f6f9ff",
+                        "on-tertiary-fixed": "#2b4253",
+                        "surface-container-highest": "#d9e2ff",
+                        "surface-container": "#eaedff",
+                        "inverse-surface": "#060e20",
+                        "surface-container-low": "#f2f3ff",
+                        "secondary-dim": "#44546a",
+                        "tertiary-container": "#cee5fc",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-tint": "#006591",
+                        "primary-fixed": "#c9e6ff",
+                        "inverse-on-surface": "#959cb5",
+                        "on-primary-container": "#00577e",
+                        "surface-bright": "#faf8ff",
+                        "secondary-fixed-dim": "#c5d6f0",
+                        "primary-dim": "#00587f",
+                        "on-surface-variant": "#445d99",
+                        "on-error": "#fff7f6",
+                        "outline-variant": "#98b1f2",
+                        "secondary-container": "#d3e4fe",
+                        "error-container": "#fe8983",
+                        "on-secondary": "#f7f9ff",
+                        "tertiary-fixed": "#cee5fc",
+                        "primary-container": "#c9e6ff",
+                        "on-primary-fixed-variant": "#00628c",
+                        "tertiary-dim": "#3f5668",
+                        "on-secondary-fixed-variant": "#4d5d73",
+                        "on-primary-fixed": "#004463",
+                        "tertiary": "#4b6274",
+                        "inverse-primary": "#34b5fa",
+                        "primary-fixed-dim": "#aadaff",
+                        "background": "#faf8ff",
+                        "on-error-container": "#752121",
+                        "on-background": "#113069",
+                        "secondary-fixed": "#d3e4fe",
+                        "surface-variant": "#d9e2ff",
+                        "surface-dim": "#cdd9ff",
+                        "on-surface": "#113069",
+                        "on-tertiary-container": "#3e5466",
+                        "tertiary-fixed-dim": "#c0d7ed",
+                        "outline": "#6079b7",
+                        "surface": "#faf8ff",
+                        "on-tertiary-fixed-variant": "#485e70",
+                        "on-secondary-fixed": "#314055",
+                        "secondary": "#506076",
+                        "primary": "#006591",
+                        "error": "#9f403d",
+                        "error-dim": "#4e0309"
+                    },
+                    fontFamily: {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #faf8ff;
+        }
+        h1, h2, h3, .brand-font {
+            font-family: 'Manrope', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background selection:bg-primary-container selection:text-on-primary-container">
+<!-- SideNavBar Component -->
+<aside class="fixed left-0 top-0 h-full flex flex-col z-40 bg-slate-50 dark:bg-slate-950 h-screen w-64 border-r-0 font-manrope antialiased tracking-tight">
+<div class="px-6 py-8 flex items-center space-x-3">
+<div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-on-primary shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined" data-icon="hub">hub</span>
+</div>
+<div class="flex flex-col">
+<span class="text-xl font-extrabold text-sky-800 dark:text-sky-200 leading-tight">TeMan</span>
+<span class="text-xs font-medium text-slate-500 tracking-widest uppercase">Management</span>
+</div>
+</div>
+<nav class="flex-1 px-4 mt-4 space-y-1">
+<a class="flex items-center px-4 py-3 text-slate-500 dark:text-slate-400 hover:text-sky-600 dark:hover:text-sky-300 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-all duration-200 group" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="home">home</span>
+<span class="font-medium">Home</span>
+</a>
+<a class="flex items-center px-4 py-3 text-slate-500 dark:text-slate-400 hover:text-sky-600 dark:hover:text-sky-300 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-all duration-200 group" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="group">group</span>
+<span class="font-medium">Members</span>
+</a>
+<a class="flex items-center px-4 py-3 text-slate-500 dark:text-slate-400 hover:text-sky-600 dark:hover:text-sky-300 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-all duration-200 group" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="hub">hub</span>
+<span class="font-medium">Teams</span>
+</a>
+<!-- Active State: Nomenclators -->
+<a class="flex items-center px-4 py-3 text-sky-700 dark:text-sky-400 font-semibold border-r-4 border-sky-700 dark:border-sky-400 bg-sky-50/50 dark:bg-sky-900/20 translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="category">category</span>
+<span class="font-medium">Nomenclators</span>
+</a>
+</nav>
+<div class="p-4">
+<button class="w-full py-3 px-4 bg-gradient-to-r from-primary to-primary-dim text-on-primary rounded-xl font-semibold shadow-md shadow-primary/20 flex items-center justify-center space-x-2 active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span>
+<span>New Project</span>
+</button>
+</div>
+<div class="px-4 pb-8 space-y-1 mt-auto">
+<a class="flex items-center px-4 py-3 text-slate-500 dark:text-slate-400 hover:text-sky-600 dark:hover:text-sky-300 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-all duration-200 group" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="settings">settings</span>
+<span class="font-medium">Settings</span>
+</a>
+<a class="flex items-center px-4 py-3 text-slate-500 dark:text-slate-400 hover:text-sky-600 dark:hover:text-sky-300 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-all duration-200 group" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="logout">logout</span>
+<span class="font-medium">Logout</span>
+</a>
+</div>
+</aside>
+<!-- TopNavBar Component -->
+<header class="flex justify-between items-center h-16 px-8 sticky top-0 w-full z-30 ml-64 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl shadow-sm dark:shadow-none font-medium Inter text-sm">
+<div class="flex items-center flex-1 max-w-md">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-lg" data-icon="search">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface-container-low border-none rounded-xl focus:ring-2 focus:ring-primary/20 transition-all text-on-surface placeholder:text-on-surface-variant/50" placeholder="Search Roles..." type="text"/>
+</div>
+</div>
+<div class="flex items-center space-x-8">
+<div class="flex items-center space-x-6">
+<a class="text-slate-600 dark:text-slate-400 hover:text-sky-600 dark:hover:text-sky-300 transition-colors" href="#">Dashboard</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-sky-600 dark:hover:text-sky-300 transition-colors" href="#">Analytics</a>
+</div>
+<div class="h-6 w-px bg-slate-200 dark:bg-slate-800"></div>
+<div class="flex items-center space-x-4">
+<button class="p-2 text-slate-600 hover:bg-slate-100 rounded-full transition-colors relative">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full border-2 border-white"></span>
+</button>
+<button class="p-2 text-slate-600 hover:bg-slate-100 rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+</button>
+<div class="flex items-center space-x-3 ml-2 border-l border-slate-200 dark:border-slate-800 pl-6">
+<div class="text-right">
+<p class="text-sm font-bold text-on-surface">Alex Rivera</p>
+<p class="text-[10px] text-on-surface-variant tracking-wider uppercase">Administrator</p>
+</div>
+<img class="w-10 h-10 rounded-full ring-2 ring-primary-container object-cover" data-alt="User profile avatar smiling" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBn_scvYMoMazXQtsQGbGdfUe9J9hEAK8X1Na5LcTVUL9OxVOzyaQsL0iQ8leBS6cy6-TD6nRL2elrXzAgvhZBTVYRHoywTN37ModZ9R1NpmNi5hRdGJdv8bDWh9vZfnudJFeJteM9Kil-oRZRSs0pzpc0YdiUUFhdkUheiesAzhB2DZLchnm22TRztxJjIhug7AgmPifY4ZJYHkwMYhGBT7lWOx6dAF1SdsUb8i0tuyna53mIHdi-hCe7zeNatw65gLMlbv5XQD04"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-64 p-8 min-h-[calc(100vh-64px)]">
+<!-- Breadcrumbs & Header -->
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+<div class="space-y-2">
+<nav class="flex items-center space-x-2 text-on-surface-variant text-xs font-semibold tracking-wider uppercase mb-4">
+<a class="hover:text-primary transition-colors" href="#">Home</a>
+<span class="material-symbols-outlined text-[10px]" data-icon="chevron_right">chevron_right</span>
+<a class="hover:text-primary transition-colors" href="#">Nomenclators</a>
+<span class="material-symbols-outlined text-[10px]" data-icon="chevron_right">chevron_right</span>
+<span class="text-primary-dim">Roles</span>
+</nav>
+<h1 class="text-5xl font-extrabold text-on-surface tracking-tight">Roles Management</h1>
+<p class="text-on-surface-variant max-w-xl font-body">Define and configure organizational permissions by creating granular access roles for your workspace.</p>
+</div>
+<button class="group relative px-8 py-4 bg-gradient-to-br from-primary to-primary-dim text-on-primary rounded-xl font-bold flex items-center space-x-3 shadow-2xl shadow-primary/20 active:scale-95 transition-all overflow-hidden">
+<div class="absolute inset-0 bg-white/10 translate-y-full group-hover:translate-y-0 transition-transform duration-300"></div>
+<span class="material-symbols-outlined relative z-10" data-icon="add_circle">add_circle</span>
+<span class="relative z-10">Create Role</span>
+</button>
+</div>
+<!-- Bento Grid Styled Content Area -->
+<div class="grid grid-cols-1 gap-8">
+<!-- Main Data Table Card -->
+<div class="bg-surface-container-lowest rounded-3xl overflow-hidden">
+<div class="px-8 py-6 flex items-center justify-between border-b border-outline-variant/10">
+<div class="flex items-center space-x-4">
+<div class="p-3 bg-tertiary-container text-on-tertiary-container rounded-2xl">
+<span class="material-symbols-outlined" data-icon="security">security</span>
+</div>
+<div>
+<h3 class="font-bold text-lg text-on-surface">Active Roles</h3>
+<p class="text-xs text-on-surface-variant">6 total system roles defined</p>
+</div>
+</div>
+<div class="flex items-center space-x-2">
+<button class="p-2.5 hover:bg-surface-container-low rounded-xl text-on-surface-variant transition-colors">
+<span class="material-symbols-outlined" data-icon="filter_list">filter_list</span>
+</button>
+<button class="p-2.5 hover:bg-surface-container-low rounded-xl text-on-surface-variant transition-colors">
+<span class="material-symbols-outlined" data-icon="download">download</span>
+</button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low/50">
+<th class="px-8 py-4 label-sm text-on-surface-variant font-bold tracking-widest uppercase text-[10px]">Name</th>
+<th class="px-8 py-4 label-sm text-on-surface-variant font-bold tracking-widest uppercase text-[10px]">Description</th>
+<th class="px-8 py-4 label-sm text-on-surface-variant font-bold tracking-widest uppercase text-[10px]">Users</th>
+<th class="px-8 py-4 label-sm text-on-surface-variant font-bold tracking-widest uppercase text-[10px] text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/5">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-8 py-5">
+<div class="flex items-center space-x-3">
+<div class="w-2 h-2 rounded-full bg-primary"></div>
+<span class="font-bold text-on-surface text-sm">Super Administrator</span>
+</div>
+</td>
+<td class="px-8 py-5 text-on-surface-variant text-sm max-w-md">Full system access, can manage all entities, users, and global configuration settings.</td>
+<td class="px-8 py-5">
+<div class="flex -space-x-2">
+<img class="w-7 h-7 rounded-full border-2 border-white" data-alt="User avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAre-MpDl8ARKmlZH_sA4koQqONqi45p9qsk6A1N3eyIV4rP-V9porvEPxsLsdi1e_DCeZ0RTAeicJTEKL3dxPwqoUMdp7rDBSnhvnlG_tQE2_f0pU7BjihFafUimU8gyeWfsSlwSVSWQCNSx-jlEuk5v16U171LVlCYEI8aC6LUcPAXAl5sr2KA9VEorjxLzEb20qTPAsbIRnl_uUWKlDbx91MqE27tHwFJ-lGIAgITKt4tTCFAnNu8fiS8vxlCXZIaeBjKhXyfCk"/>
+<img class="w-7 h-7 rounded-full border-2 border-white" data-alt="User avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuChIxEvTw7oSksFVrl5b16nEvrzsDS2_g9m3Y9Q2UEbgTkb8ueEdgaUqJfwNj-bikSPD_HOz895iVKrpuijFTbz897R7fNSXMMxOfE9nYqHWVWx-oGqi2hOjMlHfu1oni8YLK-4bFc5n_PWTuvmDlUnTbk2MAzMT8xc-yn93o5711PelHEt3hYQsZFQqPjhBq9ZPI4ytDpPqqKi84YjClOHixmyJOp_jyTB8qdxkqH_2GzTbwQsm3JXOMEhoxox1UDtbvtYQDsI4Bk"/>
+<div class="w-7 h-7 rounded-full border-2 border-white bg-surface-container-highest flex items-center justify-center text-[10px] font-bold">+1</div>
+</div>
+</td>
+<td class="px-8 py-5 text-right">
+<div class="flex items-center justify-end space-x-1 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-2 hover:text-primary transition-colors rounded-lg hover:bg-primary/5">
+<span class="material-symbols-outlined" data-icon="edit">edit</span>
+</button>
+<button class="p-2 hover:text-error transition-colors rounded-lg hover:bg-error/5">
+<span class="material-symbols-outlined" data-icon="delete">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-8 py-5">
+<div class="flex items-center space-x-3">
+<div class="w-2 h-2 rounded-full bg-secondary"></div>
+<span class="font-bold text-on-surface text-sm">Team Lead</span>
+</div>
+</td>
+<td class="px-8 py-5 text-on-surface-variant text-sm max-w-md">Manage specific team members, assign projects, and view analytics for assigned departments.</td>
+<td class="px-8 py-5">
+<div class="flex -space-x-2">
+<img class="w-7 h-7 rounded-full border-2 border-white" data-alt="User avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAqtlHZqS8yftHigIktGIjm8EuYBjTrIWmEBLc8QeM0DLi7NisVeB9u920QRqCf4AIxkVS9NwKBBOokLCEy2vDux8cjWz8SJgZ3h9wt4Am52SsnifCciCy3cBQVjt7N8TNu3XmGvxhmY-i3DnxpSYN8ooM6cl52PLWIzNx2ayNwngKISaqD1HpGHhfxZHzwyFiH_LRHgxzLSW-IfVvNTlYhcHN0KEQa1SOt1k6T3V44uZceTpITQyI1gpwNq9u0qFTVBGGcf8SB6qs"/>
+<img class="w-7 h-7 rounded-full border-2 border-white" data-alt="User avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCFUGtoPmV8VwoyULJvT7SDjNvkMQt6jWZfnwj3rVrf_dkUq642ifoStxfE4XKOt1X5_mg7yMcg30KsSslp-VA_x9SAK4ZmAtitjEeKlrXEWFl4LBM9owXUq-fEm1ghgtJzqzm1f4_tzWWVADdTTOLlBRhwdwVSYb3XXHgLFXvgPF3nQ8LGIoz5czddyC7tpWW_PNFnfAgebTO2pZ27UNcNYdxd5F4K8lRfV2ptEtasWafhQm0IYHipIanyYVc42CIq7j8QET1bkyA"/>
+<div class="w-7 h-7 rounded-full border-2 border-white bg-surface-container-highest flex items-center justify-center text-[10px] font-bold">+8</div>
+</div>
+</td>
+<td class="px-8 py-5 text-right">
+<div class="flex items-center justify-end space-x-1 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-2 hover:text-primary transition-colors rounded-lg hover:bg-primary/5">
+<span class="material-symbols-outlined" data-icon="edit">edit</span>
+</button>
+<button class="p-2 hover:text-error transition-colors rounded-lg hover:bg-error/5">
+<span class="material-symbols-outlined" data-icon="delete">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-8 py-5">
+<div class="flex items-center space-x-3">
+<div class="w-2 h-2 rounded-full bg-outline"></div>
+<span class="font-bold text-on-surface text-sm">Project Viewer</span>
+</div>
+</td>
+<td class="px-8 py-5 text-on-surface-variant text-sm max-w-md">Read-only access to specific projects and shared nomenclator data. No editing permissions.</td>
+<td class="px-8 py-5">
+<div class="flex -space-x-2">
+<img class="w-7 h-7 rounded-full border-2 border-white" data-alt="User avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA5lxz5f4IUw47APDynT1LIr_HKDhY1KgSbYMlGT8sQ9HAn_vk7SQIa-TbLrVvvl0q66wUNAhwytnNNDi0o8ADi9vqZIRTcitNSmDWhVBzuiGBgKPdXMRguP2sPQy0i08JJB7R_FjrtGHqxMfk6i1mfroynXMLkV7fD3MsWoxEl4gcNgrfvIHbfrgknO-1c44aBF2QK52csRffbz4Vzx_AXg0EOu7_lsMk7iOuCmP2PDIter2ww03YCTmJ8ArmO-6c_j0zSVPxQzwA"/>
+<div class="w-7 h-7 rounded-full border-2 border-white bg-surface-container-highest flex items-center justify-center text-[10px] font-bold">+12</div>
+</div>
+</td>
+<td class="px-8 py-5 text-right">
+<div class="flex items-center justify-end space-x-1 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-2 hover:text-primary transition-colors rounded-lg hover:bg-primary/5">
+<span class="material-symbols-outlined" data-icon="edit">edit</span>
+</button>
+<button class="p-2 hover:text-error transition-colors rounded-lg hover:bg-error/5">
+<span class="material-symbols-outlined" data-icon="delete">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-8 py-5">
+<div class="flex items-center space-x-3">
+<div class="w-2 h-2 rounded-full bg-primary-dim"></div>
+<span class="font-bold text-on-surface text-sm">Human Resources</span>
+</div>
+</td>
+<td class="px-8 py-5 text-on-surface-variant text-sm max-w-md">Manage member profiles, onboarding workflows, and team structure changes.</td>
+<td class="px-8 py-5">
+<div class="flex -space-x-2">
+<img class="w-7 h-7 rounded-full border-2 border-white" data-alt="User avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCdVJx93lYGEUY_q7ZiDI9ZcjiESQO-4sGvzrf0dGieJrM0Fa-YX5gnzHE7bGtHt08HcdCiunAEyQZhHjEyMkud0WAHMBvHnXxIN2rZ-Jz1ATzSUyekwCLoI0h11xfJsjIxBuwZAd9e-tuqjx-68bY-EnRYseJDIeXtWbOqXTgPU8mS_ALNlDlDpoLjDMOZ8BXFZNeutfE3zscKFn-vo9Xe_zsTxUYw6o4dxFGwZUpe-flzly5uj2s7oPpaB42px56dFOWL9_yfa9w"/>
+<img class="w-7 h-7 rounded-full border-2 border-white" data-alt="User avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAgXZNEim7sF8EtgyIvyB4x2DzKpT-dLGSdwQVgAGtnWJaOd-PNBTX8mGZAsdZYN5QboNlYVaygLusKtOmPT6Jbmfms9H3-48rChKbKQOd4GdMgbWVqJH0JJ0a3GtckWuiszHHPCPnMvmMxAtgqE-tud_aFENDj6RI9EIT2d9aqrtdP0ULC5He0NIInYTgo69OD1Ru2Ip6qh54n00BEzUfS1vbgT0tgIS1_f9R5TPeMZCHg6td3eQlwImY4e8T-nuzwGGntMfVMI6k"/>
+</div>
+</td>
+<td class="px-8 py-5 text-right">
+<div class="flex items-center justify-end space-x-1 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-2 hover:text-primary transition-colors rounded-lg hover:bg-primary/5">
+<span class="material-symbols-outlined" data-icon="edit">edit</span>
+</button>
+<button class="p-2 hover:text-error transition-colors rounded-lg hover:bg-error/5">
+<span class="material-symbols-outlined" data-icon="delete">delete</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="px-8 py-6 bg-surface-container-low/30 border-t border-outline-variant/10 flex items-center justify-between">
+<span class="text-xs font-medium text-on-surface-variant">Showing 4 of 6 roles</span>
+<div class="flex items-center space-x-2">
+<button class="px-4 py-2 bg-surface-container-lowest border border-outline-variant/20 rounded-lg text-xs font-bold text-on-surface hover:bg-surface-container transition-colors disabled:opacity-50" disabled="">Previous</button>
+<button class="px-4 py-2 bg-primary text-on-primary rounded-lg text-xs font-bold shadow-lg shadow-primary/20">1</button>
+<button class="px-4 py-2 bg-surface-container-lowest border border-outline-variant/20 rounded-lg text-xs font-bold text-on-surface hover:bg-surface-container transition-colors">2</button>
+<button class="px-4 py-2 bg-surface-container-lowest border border-outline-variant/20 rounded-lg text-xs font-bold text-on-surface hover:bg-surface-container transition-colors">Next</button>
+</div>
+</div>
+</div>
+<!-- Contextual Insight Card (Asymmetric Layout) -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<div class="md:col-span-2 bg-white/40 backdrop-blur-md rounded-3xl p-8 border border-white/60 shadow-xl shadow-slate-200/50 flex flex-col justify-between">
+<div>
+<div class="flex items-center space-x-2 mb-4">
+<span class="px-3 py-1 bg-secondary-container text-on-secondary-container rounded-full text-[10px] font-bold tracking-widest uppercase">System Tip</span>
+</div>
+<h4 class="text-2xl font-extrabold text-on-surface mb-2">Hierarchical Inheritance</h4>
+<p class="text-on-surface-variant max-w-lg mb-6 leading-relaxed">System roles automatically inherit base permissions from the "Project Viewer" level. You can override specific module access in the advanced role configuration settings.</p>
+</div>
+<div class="flex items-center space-x-6">
+<div class="flex flex-col">
+<span class="text-3xl font-bold text-primary">85%</span>
+<span class="text-[10px] uppercase tracking-wider text-on-surface-variant font-bold">Role Utilization</span>
+</div>
+<div class="w-px h-10 bg-outline-variant/20"></div>
+<div class="flex flex-col">
+<span class="text-3xl font-bold text-secondary">24h</span>
+<span class="text-[10px] uppercase tracking-wider text-on-surface-variant font-bold">Review Period</span>
+</div>
+</div>
+</div>
+<div class="bg-gradient-to-br from-slate-900 to-slate-800 rounded-3xl p-8 text-on-primary relative overflow-hidden flex flex-col justify-between shadow-2xl">
+<!-- Abstract Background Pattern -->
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary/20 rounded-full blur-3xl -mr-16 -mt-16"></div>
+<div class="absolute bottom-0 left-0 w-24 h-24 bg-sky-400/10 rounded-full blur-2xl -ml-12 -mb-12"></div>
+<div class="relative z-10">
+<span class="material-symbols-outlined text-sky-400 text-4xl mb-4" data-icon="auto_awesome">auto_awesome</span>
+<h4 class="text-xl font-bold mb-2">Smart Permissions</h4>
+<p class="text-slate-400 text-sm leading-relaxed">Let AI analyze your team's frequent actions to suggest the perfect permission level for each role.</p>
+</div>
+<button class="relative z-10 mt-8 w-full py-3 bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold rounded-xl transition-colors text-sm">Configure AI Beta</button>
+</div>
+</div>
+</div>
+</main>
+</body></html>
